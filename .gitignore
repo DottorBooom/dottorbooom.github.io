@@ -1,0 +1,26 @@
+# Personal source documents (may contain phone number / private data)
+MyCV-Work.pdf
+
+# Claude Code files (kept local, not published)
+CLAUDE.md
+.claude/
+specs/
+
+# Secrets
+.env
+.env.*
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editors
+.vscode/
+.idea/
+*.swp
+*~
+
+# Python (local http.server)
+__pycache__/
+*.pyc

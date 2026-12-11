@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Davide Martinelli — Portfolio</title>
+  <meta name="description" content="Portfolio of Davide Martinelli, Data Science & AI Master's student and ML / Reinforcement Learning researcher.">
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#about" id="brand">Davide Martinelli</a>
+      <nav class="nav" aria-label="Main">
+        <a href="#about" data-i18n="nav.about">About</a>
+        <a href="#experience" data-i18n="nav.experience">Experience</a>
+        <a href="#projects" data-i18n="nav.projects">Projects &amp; Outreach</a>
+        <a href="#education" data-i18n="nav.education">Education</a>
+        <a href="#skills" data-i18n="nav.skills">Skills</a>
+        <a href="#contact" data-i18n="nav.contact">Contact</a>
+      </nav>
+      <button type="button" id="lang-toggle" class="lang-toggle" data-i18n-attr="aria-label:labels.switchLang" aria-label="IT – Switch to Italian">IT</button>
+    </div>
+  </header>
+
+  <div id="load-error" class="banner" role="alert" hidden></div>
+
+  <main class="container">
+    <section id="about" class="hero">
+      <h1 id="hero-name"></h1>
+      <p id="hero-role" class="mono accent"></p>
+      <p id="hero-location" class="muted mono"></p>
+      <p id="hero-bio" class="bio"></p>
+    </section>
+
+    <section id="experience">
+      <h2 data-i18n="headings.experience">Work Experience</h2>
+      <div id="experience-list" class="stack"></div>
+    </section>
+
+    <section id="projects">
+      <h2 data-i18n="headings.projects">Projects &amp; Outreach</h2>
+      <h3 data-i18n="headings.researchTeams">Projects &amp; Research Teams</h3>
+      <div id="projects-list" class="stack"></div>
+      <h3 data-i18n="headings.outreach">Science Outreach &amp; Volunteering</h3>
+      <div id="outreach-list" class="stack"></div>
+    </section>
+
+    <section id="education">
+      <h2 data-i18n="headings.education">Education</h2>
+      <div id="education-list" class="stack"></div>
+    </section>
+
+    <section id="skills">
+      <h2 data-i18n="headings.skills">Skills &amp; Certifications</h2>
+      <div id="skills-list" class="stack"></div>
+    </section>
+
+    <section id="contact">
+      <h2 data-i18n="headings.contact">Contact</h2>
+      <ul id="contact-links" class="link-list"></ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container muted mono">&copy; <span id="year"></span> <span data-i18n="footer">Davide Martinelli</span></div>
+  </footer>
+
+  <script src="./js/app.js"></script>
+</body>
+</html>

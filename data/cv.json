@@ -1,0 +1,332 @@
+{
+  "en": {
+    "ui": {
+      "nav": {
+        "about": "About",
+        "experience": "Experience",
+        "projects": "Projects & Outreach",
+        "education": "Education",
+        "skills": "Skills",
+        "contact": "Contact"
+      },
+      "headings": {
+        "experience": "Work Experience",
+        "projects": "Projects & Outreach",
+        "researchTeams": "Projects & Research Teams",
+        "outreach": "Science Outreach & Volunteering",
+        "education": "Education",
+        "skills": "Skills & Certifications",
+        "contact": "Contact"
+      },
+      "skillGroups": {
+        "programming": "Programming",
+        "ai": "AI & Data Science",
+        "tools": "Systems & Tools",
+        "languages": "Languages",
+        "certifications": "Certifications"
+      },
+      "labels": {
+        "focus": "Focus",
+        "grade": "Grade",
+        "newTab": "(opens in a new tab)",
+        "switchLang": "IT – Switch to Italian"
+      },
+      "footer": "Davide Martinelli"
+    },
+    "profile": {
+      "name": "Davide Martinelli",
+      "role": "Data Science & AI Master's Student · ML & Reinforcement Learning Researcher",
+      "location": "Trieste / Bergamo, Italy",
+      "bio": "Data Science and Artificial Intelligence Master's student with a strong foundation in Machine Learning, Reinforcement Learning, Statistics, and Software Engineering. Focused on scalable AI solutions, autonomous systems, and algorithmic optimization.",
+      "links": [
+        { "label": "Email", "url": "mailto:davidemartinelli02@gmail.com" },
+        { "label": "GitHub", "url": "https://github.com/DottorBooom" },
+        { "label": "LinkedIn", "url": "https://www.linkedin.com/in/davide-martinelli-b4460325b" }
+      ]
+    },
+    "experience": [
+      {
+        "title": "Teaching Assistant – Algorithmic Design",
+        "organization": "University of Trieste",
+        "url": null,
+        "period": "2026/09 – Present",
+        "location": "Trieste, Italy",
+        "description": "Tutoring support for the Algorithmic Design course (9 ECTS) within the MSc in Data Science and AI; assisting students with algorithmic concepts and problem-solving."
+      },
+      {
+        "title": "Research Intern – Inverse Reinforcement Learning",
+        "organization": "ICTP (Quantitative Life Sciences, Prof. A. Celani)",
+        "url": null,
+        "period": "2026/06 – 2026/10",
+        "location": "Trieste, Italy",
+        "description": "Completed a 300-hour research internship investigating Inverse Reinforcement Learning (IRL) principles, implementations, and limitations, focusing on Finite-State Controllers (FSCs)."
+      },
+      {
+        "title": "Guest Lecturer in Artificial Intelligence",
+        "organization": "High School Lecture (Nicolò Capobianco)",
+        "url": null,
+        "period": "2026/04",
+        "location": "Bergamo, Italy",
+        "description": "Delivered introductory lectures on AI core concepts, real-world applications, and ethical considerations to high school students."
+      },
+      {
+        "title": "Network & IT Infrastructure Specialist",
+        "organization": "Valeriano Martinelli",
+        "url": "https://vcard.vmimpianti.eu/#home",
+        "period": "2017/09 – 2021/10",
+        "location": null,
+        "description": "Managed IT and network infrastructure, configured remote Linux servers, handled network segmentation, routing, firewalls, virtualization, and hardware/software troubleshooting."
+      },
+      {
+        "title": "Private STEM Tutor",
+        "organization": "Italy",
+        "url": null,
+        "period": "Ongoing",
+        "location": null,
+        "description": "Tutored middle school, high school, and university students in mathematics, physics, and computer science (programming)."
+      }
+    ],
+    "projects": [
+      {
+        "title": "ASTREO Aerospace Research Team – Scientific Performance Member",
+        "period": "2026/09 – Present",
+        "url": "https://astreo.units.it/",
+        "description": "AI systems for aerospace applications, autonomous navigation for planetary rovers and drones, and space debris prediction."
+      },
+      {
+        "title": "Claude Code AI Pipeline Portfolio",
+        "period": "2026",
+        "url": "https://github.com/DottorBooom/dottorbooom.github.io",
+        "description": "Spec-driven, AI-assisted development pipeline built with Claude Code: numbered specs, project-level agent instructions and custom skills drive implementation and automated verification (JSON validation, path and privacy checks, HTTP smoke tests). The output is this zero-dependency bilingual site (HTML, CSS, vanilla JS), where all content lives in a single JSON data layer kept separate from presentation."
+      },
+      {
+        "title": "BSc Thesis – Smart-Home Energy Optimization using AI",
+        "period": "2025",
+        "url": null,
+        "description": "Designed and implemented online Recursive Neural Networks (RNNs) for apartment energy optimization and sustainability."
+      }
+    ],
+    "outreach": [
+      {
+        "title": "Maker Faire Rome",
+        "period": "2026/10",
+        "location": null,
+        "description": "Presented ASTREO aerospace AI projects to the public."
+      },
+      {
+        "title": "58th Barcolana Regatta – UniTS",
+        "period": "2026/10",
+        "location": null,
+        "description": "Represented the University of Trieste and the ASTREO aerospace research stand."
+      },
+      {
+        "title": "Trieste Next – \"La mente in gioco\"",
+        "period": "2026/09",
+        "location": null,
+        "description": "Conducted live interactive Brain-Computer Interface (BCI / EEG headset) cursor-control demonstrations."
+      },
+      {
+        "title": "Fantasia 00",
+        "period": null,
+        "location": "Bergamo",
+        "description": "Community and cultural event operations volunteer."
+      }
+    ],
+    "education": [
+      {
+        "degree": "MSc in Data Science and Artificial Intelligence",
+        "institution": "University of Trieste",
+        "period": "2025/04 – Present",
+        "grade": null,
+        "level": "EQF Level 7",
+        "focus": "Advanced Deep Learning, Kernel Methods, Computer Vision, NLP, Data Mining, Probabilistic ML, Reinforcement Learning, MLOps & HPC/Cloud scalability, Explainable & Neuro-Symbolic AI, Simulation Intelligence."
+      },
+      {
+        "degree": "BSc in Artificial Intelligence and Data Analytics",
+        "institution": "University of Trieste",
+        "period": "2021/10 – 2025/04",
+        "grade": "91/110",
+        "level": "EQF Level 6",
+        "focus": "Advanced Programming (Python, C), Data Structures, Optimization Algorithms, Machine Learning, Numerical Analysis, Information Theory, Quantum Mechanics."
+      }
+    ],
+    "skills": {
+      "programming": ["Python (Advanced)", "C++", "C", "R", "MATLAB", "Java", "PHP", "Bash", "SQL", "LaTeX", "Markdown"],
+      "ai": ["Machine Learning", "Deep Learning", "Reinforcement Learning", "Inverse RL", "Computer Vision", "NLP", "Data Mining", "Algorithm Optimization", "Parallel Programming"],
+      "tools": ["Linux", "Docker", "HPC", "Git", "VS Code", "Jupyter", "Google Colab", "Autodesk Fusion"],
+      "languages": ["Italian (Native)", "English (B2)", "French (A2)"],
+      "certifications": [
+        "Career Essentials in Generative AI (Microsoft & LinkedIn, 2026)",
+        "EUCIP IT Administrator (AICA, 2021)",
+        "IT Essentials: PC Hardware and Software (Cisco, 2019)",
+        "Workplace Safety Medium Risk (2019)",
+        "ICDL Base (AICA, 2016)"
+      ]
+    }
+  },
+  "it": {
+    "ui": {
+      "nav": {
+        "about": "Chi sono",
+        "experience": "Esperienza",
+        "projects": "Progetti & Divulgazione",
+        "education": "Formazione",
+        "skills": "Competenze",
+        "contact": "Contatti"
+      },
+      "headings": {
+        "experience": "Esperienza Lavorativa",
+        "projects": "Progetti & Divulgazione",
+        "researchTeams": "Progetti e Team di Ricerca",
+        "outreach": "Divulgazione Scientifica & Volontariato",
+        "education": "Formazione",
+        "skills": "Competenze & Certificazioni",
+        "contact": "Contatti"
+      },
+      "skillGroups": {
+        "programming": "Programmazione",
+        "ai": "AI & Data Science",
+        "tools": "Sistemi & Strumenti",
+        "languages": "Lingue",
+        "certifications": "Certificazioni"
+      },
+      "labels": {
+        "focus": "Focus",
+        "grade": "Voto",
+        "newTab": "(si apre in una nuova scheda)",
+        "switchLang": "EN – Passa all'inglese"
+      },
+      "footer": "Davide Martinelli"
+    },
+    "profile": {
+      "name": "Davide Martinelli",
+      "role": "Studente Magistrale in Data Science & AI · Ricercatore ML & Reinforcement Learning",
+      "location": "Trieste / Bergamo, Italia",
+      "bio": "Studente magistrale in Data Science e Artificial Intelligence con solide basi in Machine Learning, Reinforcement Learning, Statistica e Ingegneria del Software. Focalizzato su soluzioni AI scalabili, sistemi autonomi e ottimizzazione algoritmica.",
+      "links": [
+        { "label": "Email", "url": "mailto:davidemartinelli02@gmail.com" },
+        { "label": "GitHub", "url": "https://github.com/DottorBooom" },
+        { "label": "LinkedIn", "url": "https://www.linkedin.com/in/davide-martinelli-b4460325b" }
+      ]
+    },
+    "experience": [
+      {
+        "title": "Tutor Didattico – Algorithmic Design",
+        "organization": "Università di Trieste",
+        "url": null,
+        "period": "2026/09 – Presente",
+        "location": "Trieste, Italia",
+        "description": "Supporto di tutorato per il corso di Algorithmic Design (9 CFU) della laurea magistrale in Data Science e AI; assistenza agli studenti su concetti algoritmici e risoluzione di problemi."
+      },
+      {
+        "title": "Tirocinante di Ricerca – Inverse Reinforcement Learning",
+        "organization": "ICTP (Quantitative Life Sciences, Prof. A. Celani)",
+        "url": null,
+        "period": "2026/06 – 2026/10",
+        "location": "Trieste, Italia",
+        "description": "Tirocinio di ricerca di 300 ore sullo studio di principi, implementazioni e limiti dell'Inverse Reinforcement Learning (IRL), con focus sui Finite-State Controller (FSC)."
+      },
+      {
+        "title": "Docente Ospite in Intelligenza Artificiale",
+        "organization": "Lezione in scuola superiore (Nicolò Capobianco)",
+        "url": null,
+        "period": "2026/04",
+        "location": "Bergamo, Italia",
+        "description": "Lezioni introduttive su concetti fondamentali dell'IA, applicazioni reali e considerazioni etiche rivolte a studenti delle scuole superiori."
+      },
+      {
+        "title": "Specialista Rete & Infrastruttura IT",
+        "organization": "Valeriano Martinelli",
+        "url": "https://vcard.vmimpianti.eu/#home",
+        "period": "2017/09 – 2021/10",
+        "location": null,
+        "description": "Gestione di infrastruttura IT e di rete, configurazione di server Linux remoti, segmentazione di rete, routing, firewall, virtualizzazione e risoluzione di problemi hardware/software."
+      },
+      {
+        "title": "Tutor Privato STEM",
+        "organization": "Italia",
+        "url": null,
+        "period": "In corso",
+        "location": null,
+        "description": "Ripetizioni a studenti di scuole medie, superiori e università in matematica, fisica e informatica (programmazione)."
+      }
+    ],
+    "projects": [
+      {
+        "title": "Team di Ricerca Aerospaziale ASTREO – Membro Scientific Performance",
+        "period": "2026/09 – Presente",
+        "url": "https://astreo.units.it/",
+        "description": "Sistemi di AI per applicazioni aerospaziali, navigazione autonoma per rover planetari e droni e previsione dei detriti spaziali."
+      },
+      {
+        "title": "Claude Code AI Pipeline Portfolio",
+        "period": "2026",
+        "url": "https://github.com/DottorBooom/dottorbooom.github.io",
+        "description": "Pipeline di sviluppo spec-driven assistita da AI e costruita con Claude Code: specifiche numerate, istruzioni di progetto per l'agente e skill personalizzate guidano l'implementazione e la verifica automatica (validazione JSON, controlli su percorsi e privacy, smoke test HTTP). Il risultato è questo sito bilingue senza dipendenze (HTML, CSS, vanilla JS), con tutti i contenuti in un unico livello dati JSON separato dalla presentazione."
+      },
+      {
+        "title": "Tesi Triennale – Ottimizzazione Energetica di Smart-Home con l'AI",
+        "period": "2025",
+        "url": null,
+        "description": "Progettazione e implementazione di Recursive Neural Network (RNN) online per l'ottimizzazione energetica e la sostenibilità di un appartamento."
+      }
+    ],
+    "outreach": [
+      {
+        "title": "Maker Faire Roma",
+        "period": "2026/10",
+        "location": null,
+        "description": "Presentazione al pubblico dei progetti di AI aerospaziale di ASTREO."
+      },
+      {
+        "title": "58ª Regata Barcolana – UniTS",
+        "period": "2026/10",
+        "location": null,
+        "description": "Rappresentanza dell'Università di Trieste e dello stand di ricerca aerospaziale ASTREO."
+      },
+      {
+        "title": "Trieste Next – \"La mente in gioco\"",
+        "period": "2026/09",
+        "location": null,
+        "description": "Dimostrazioni dal vivo e interattive di controllo del cursore tramite Brain-Computer Interface (BCI / cuffia EEG)."
+      },
+      {
+        "title": "Fantasia 00",
+        "period": null,
+        "location": "Bergamo",
+        "description": "Volontario nell'organizzazione di eventi comunitari e culturali."
+      }
+    ],
+    "education": [
+      {
+        "degree": "Laurea Magistrale in Data Science e Artificial Intelligence",
+        "institution": "Università di Trieste",
+        "period": "2025/04 – Presente",
+        "grade": null,
+        "level": "Livello EQF 7",
+        "focus": "Deep Learning avanzato, Metodi Kernel, Computer Vision, NLP, Data Mining, ML Probabilistico, Reinforcement Learning, MLOps e scalabilità HPC/Cloud, AI Spiegabile e Neuro-Simbolica, Simulation Intelligence."
+      },
+      {
+        "degree": "Laurea Triennale in Intelligenza Artificiale e Analisi dei Dati",
+        "institution": "Università di Trieste",
+        "period": "2021/10 – 2025/04",
+        "grade": "91/110",
+        "level": "Livello EQF 6",
+        "focus": "Programmazione avanzata (Python, C), Strutture Dati, Algoritmi di Ottimizzazione, Machine Learning, Analisi Numerica, Teoria dell'Informazione, Meccanica Quantistica."
+      }
+    ],
+    "skills": {
+      "programming": ["Python (Avanzato)", "C++", "C", "R", "MATLAB", "Java", "PHP", "Bash", "SQL", "LaTeX", "Markdown"],
+      "ai": ["Machine Learning", "Deep Learning", "Reinforcement Learning", "Inverse RL", "Computer Vision", "NLP", "Data Mining", "Ottimizzazione di Algoritmi", "Programmazione Parallela"],
+      "tools": ["Linux", "Docker", "HPC", "Git", "VS Code", "Jupyter", "Google Colab", "Autodesk Fusion"],
+      "languages": ["Italiano (Madrelingua)", "Inglese (B2)", "Francese (A2)"],
+      "certifications": [
+        "Career Essentials in Generative AI (Microsoft & LinkedIn, 2026)",
+        "EUCIP IT Administrator (AICA, 2021)",
+        "IT Essentials: PC Hardware and Software (Cisco, 2019)",
+        "Sicurezza sul Lavoro – Rischio Medio (2019)",
+        "ICDL Base (AICA, 2016)"
+      ]
+    }
+  }
+}
