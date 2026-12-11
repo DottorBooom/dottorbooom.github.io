@@ -19,19 +19,19 @@
         "contact": "Contact"
       },
       "skillGroups": {
-        "programming": "Programming",
+        "programming": "Programming & Markup",
         "ai": "AI & Data Science",
-        "tools": "Systems & Tools",
+        "tools": "Tools & DevOps",
+        "software": "Core Software",
         "languages": "Languages",
         "certifications": "Certifications"
       },
       "labels": {
         "focus": "Focus",
-        "grade": "Grade",
+        "grade": "Final grade",
         "newTab": "(opens in a new tab)",
         "switchLang": "IT – Switch to Italian"
-      },
-      "footer": "Davide Martinelli"
+      }
     },
     "profile": {
       "name": "Davide Martinelli",
@@ -51,15 +51,15 @@
         "url": null,
         "period": "2026/09 – Present",
         "location": "Trieste, Italy",
-        "description": "Tutoring support for the Algorithmic Design course (9 ECTS) within the MSc in Data Science and AI; assisting students with algorithmic concepts and problem-solving."
+        "description": "Tutoring support for the Algorithmic Design course (9 ECTS) within the MSc in Data Science and AI."
       },
       {
         "title": "Research Intern – Inverse Reinforcement Learning",
-        "organization": "ICTP (Quantitative Life Sciences, Prof. A. Celani)",
+        "organization": "ICTP (Quantitative Life Sciences Section, Prof. A. Celani)",
         "url": null,
         "period": "2026/06 – 2026/10",
         "location": "Trieste, Italy",
-        "description": "Completed a 300-hour research internship investigating Inverse Reinforcement Learning (IRL) principles, implementations, and limitations, focusing on Finite-State Controllers (FSCs)."
+        "description": "300-hour research internship on Inverse Reinforcement Learning (IRL) and Finite-State Controllers (FSCs)."
       },
       {
         "title": "Guest Lecturer in Artificial Intelligence",
@@ -67,7 +67,7 @@
         "url": null,
         "period": "2026/04",
         "location": "Bergamo, Italy",
-        "description": "Delivered introductory lectures on AI core concepts, real-world applications, and ethical considerations to high school students."
+        "description": "Introductory lectures on AI core concepts, applications, and ethics."
       },
       {
         "title": "Network & IT Infrastructure Specialist",
@@ -75,7 +75,7 @@
         "url": "https://vcard.vmimpianti.eu/#home",
         "period": "2017/09 – 2021/10",
         "location": null,
-        "description": "Managed IT and network infrastructure, configured remote Linux servers, handled network segmentation, routing, firewalls, virtualization, and hardware/software troubleshooting."
+        "description": "IT and network infrastructure, remote Linux servers, routing, firewalls, virtualization, and hardware/software troubleshooting."
       },
       {
         "title": "Private STEM Tutor",
@@ -83,7 +83,7 @@
         "url": null,
         "period": "Ongoing",
         "location": null,
-        "description": "Tutored middle school, high school, and university students in mathematics, physics, and computer science (programming)."
+        "description": "Mathematics, physics, and computer science/coding tutoring for middle school, high school, and university students."
       }
     ],
     "projects": [
@@ -91,43 +91,43 @@
         "title": "ASTREO Aerospace Research Team – Scientific Performance Member",
         "period": "2026/09 – Present",
         "url": "https://astreo.units.it/",
-        "description": "AI systems for aerospace applications, autonomous navigation for planetary rovers and drones, and space debris prediction."
-      },
-      {
-        "title": "Claude Code AI Pipeline Portfolio",
-        "period": "2026",
-        "url": "https://github.com/DottorBooom/dottorbooom.github.io",
-        "description": "Spec-driven, AI-assisted development pipeline built with Claude Code: numbered specs, project-level agent instructions and custom skills drive implementation and automated verification (JSON validation, path and privacy checks, HTTP smoke tests). The output is this zero-dependency bilingual site (HTML, CSS, vanilla JS), where all content lives in a single JSON data layer kept separate from presentation."
+        "location": null,
+        "description": "AI systems for aerospace applications, autonomous navigation for planetary rovers/drones, and space debris prediction."
       },
       {
         "title": "BSc Thesis – Smart-Home Energy Optimization using AI",
         "period": "2025",
         "url": null,
-        "description": "Designed and implemented online Recursive Neural Networks (RNNs) for apartment energy optimization and sustainability."
+        "location": null,
+        "description": "Online Recursive Neural Networks (RNNs) for apartment energy optimization and sustainability."
       }
     ],
     "outreach": [
       {
-        "title": "Maker Faire Rome",
+        "title": "Maker Faire Rome – Science Outreach Volunteer",
         "period": "2026/10",
+        "url": null,
         "location": null,
-        "description": "Presented ASTREO aerospace AI projects to the public."
+        "description": "Presented ASTREO aerospace projects to the public."
       },
       {
-        "title": "58th Barcolana Regatta – UniTS",
+        "title": "58th Barcolana Regatta – Science Outreach Volunteer",
         "period": "2026/10",
+        "url": null,
         "location": null,
-        "description": "Represented the University of Trieste and the ASTREO aerospace research stand."
+        "description": "Represented the University of Trieste and the ASTREO aerospace research team."
       },
       {
-        "title": "Trieste Next – \"La mente in gioco\"",
+        "title": "Trieste Next – \"La mente in gioco\" Volunteer",
         "period": "2026/09",
+        "url": null,
         "location": null,
-        "description": "Conducted live interactive Brain-Computer Interface (BCI / EEG headset) cursor-control demonstrations."
+        "description": "Interactive Brain-Computer Interface (BCI / EEG headset) cursor-control demonstrations."
       },
       {
-        "title": "Fantasia 00",
+        "title": "Fantasia 00 – Event Volunteer",
         "period": null,
+        "url": null,
         "location": "Bergamo",
         "description": "Community and cultural event operations volunteer."
       }
@@ -139,7 +139,7 @@
         "period": "2025/04 – Present",
         "grade": null,
         "level": "EQF Level 7",
-        "focus": "Advanced Deep Learning, Kernel Methods, Computer Vision, NLP, Data Mining, Probabilistic ML, Reinforcement Learning, MLOps & HPC/Cloud scalability, Explainable & Neuro-Symbolic AI, Simulation Intelligence."
+        "focus": "Deep Learning, Kernel Methods, Computer Vision, NLP, Data Mining, Probabilistic ML, Reinforcement Learning, MLOps & HPC/Cloud, Explainable & Neuro-Symbolic AI, Simulation Intelligence."
       },
       {
         "degree": "BSc in Artificial Intelligence and Data Analytics",
@@ -147,20 +147,21 @@
         "period": "2021/10 – 2025/04",
         "grade": "91/110",
         "level": "EQF Level 6",
-        "focus": "Advanced Programming (Python, C), Data Structures, Optimization Algorithms, Machine Learning, Numerical Analysis, Information Theory, Quantum Mechanics."
+        "focus": "Python, C, Data Structures, Optimization Algorithms, Machine Learning, Numerical Analysis, Information Theory, Quantum Mechanics."
       }
     ],
     "skills": {
       "programming": ["Python (Advanced)", "C++", "C", "R", "MATLAB", "Java", "PHP", "Bash", "SQL", "LaTeX", "Markdown"],
-      "ai": ["Machine Learning", "Deep Learning", "Reinforcement Learning", "Inverse RL", "Computer Vision", "NLP", "Data Mining", "Algorithm Optimization", "Parallel Programming"],
-      "tools": ["Linux", "Docker", "HPC", "Git", "VS Code", "Jupyter", "Google Colab", "Autodesk Fusion"],
+      "ai": ["Machine Learning", "Deep Learning", "Reinforcement Learning", "Inverse Reinforcement Learning", "Data Analysis & Visualisation", "NLP", "Computer Vision", "Algorithm Optimization", "Parallel Programming"],
+      "tools": ["Linux", "Windows", "Docker", "HPC", "Git", "VS Code", "Jupyter Notebook", "Google Colab", "Autodesk Fusion"],
+      "software": ["Microsoft Teams", "Microsoft Office", "Discord", "Skype", "Zoom"],
       "languages": ["Italian (Native)", "English (B2)", "French (A2)"],
       "certifications": [
-        "Career Essentials in Generative AI (Microsoft & LinkedIn, 2026)",
-        "EUCIP IT Administrator (AICA, 2021)",
-        "IT Essentials: PC Hardware and Software (Cisco, 2019)",
-        "Workplace Safety Medium Risk (2019)",
-        "ICDL Base (AICA, 2016)"
+        "Career Essentials in Generative AI (Microsoft & LinkedIn, 2026/07)",
+        "EUCIP IT Administrator (AICA, 2021/05)",
+        "IT Essentials: PC Hardware and Software (Cisco, 2019/08)",
+        "Workplace Safety Medium Risk (IISS Ettore Majorana, 2019/05)",
+        "ICDL Base (AICA, 2016/01)"
       ]
     }
   },
@@ -184,19 +185,19 @@
         "contact": "Contatti"
       },
       "skillGroups": {
-        "programming": "Programmazione",
+        "programming": "Programmazione & Markup",
         "ai": "AI & Data Science",
-        "tools": "Sistemi & Strumenti",
+        "tools": "Strumenti & DevOps",
+        "software": "Software di Base",
         "languages": "Lingue",
         "certifications": "Certificazioni"
       },
       "labels": {
         "focus": "Focus",
-        "grade": "Voto",
+        "grade": "Voto finale",
         "newTab": "(si apre in una nuova scheda)",
         "switchLang": "EN – Passa all'inglese"
-      },
-      "footer": "Davide Martinelli"
+      }
     },
     "profile": {
       "name": "Davide Martinelli",
@@ -216,15 +217,15 @@
         "url": null,
         "period": "2026/09 – Presente",
         "location": "Trieste, Italia",
-        "description": "Supporto di tutorato per il corso di Algorithmic Design (9 CFU) della laurea magistrale in Data Science e AI; assistenza agli studenti su concetti algoritmici e risoluzione di problemi."
+        "description": "Tutorato per il corso di Algorithmic Design (9 CFU) della Laurea Magistrale in Data Science e AI."
       },
       {
         "title": "Tirocinante di Ricerca – Inverse Reinforcement Learning",
-        "organization": "ICTP (Quantitative Life Sciences, Prof. A. Celani)",
+        "organization": "ICTP (Sezione Quantitative Life Sciences, Prof. A. Celani)",
         "url": null,
         "period": "2026/06 – 2026/10",
         "location": "Trieste, Italia",
-        "description": "Tirocinio di ricerca di 300 ore sullo studio di principi, implementazioni e limiti dell'Inverse Reinforcement Learning (IRL), con focus sui Finite-State Controller (FSC)."
+        "description": "Tirocinio di ricerca di 300 ore su Inverse Reinforcement Learning (IRL) e Finite-State Controller (FSC)."
       },
       {
         "title": "Docente Ospite in Intelligenza Artificiale",
@@ -232,7 +233,7 @@
         "url": null,
         "period": "2026/04",
         "location": "Bergamo, Italia",
-        "description": "Lezioni introduttive su concetti fondamentali dell'IA, applicazioni reali e considerazioni etiche rivolte a studenti delle scuole superiori."
+        "description": "Lezioni introduttive su concetti fondamentali, applicazioni ed etica dell'IA."
       },
       {
         "title": "Specialista Rete & Infrastruttura IT",
@@ -240,7 +241,7 @@
         "url": "https://vcard.vmimpianti.eu/#home",
         "period": "2017/09 – 2021/10",
         "location": null,
-        "description": "Gestione di infrastruttura IT e di rete, configurazione di server Linux remoti, segmentazione di rete, routing, firewall, virtualizzazione e risoluzione di problemi hardware/software."
+        "description": "Infrastruttura IT e di rete, server Linux remoti, routing, firewall, virtualizzazione e risoluzione di problemi hardware/software."
       },
       {
         "title": "Tutor Privato STEM",
@@ -248,7 +249,7 @@
         "url": null,
         "period": "In corso",
         "location": null,
-        "description": "Ripetizioni a studenti di scuole medie, superiori e università in matematica, fisica e informatica (programmazione)."
+        "description": "Ripetizioni di matematica, fisica e informatica/programmazione per studenti di scuole medie, superiori e università."
       }
     ],
     "projects": [
@@ -256,43 +257,43 @@
         "title": "Team di Ricerca Aerospaziale ASTREO – Membro Scientific Performance",
         "period": "2026/09 – Presente",
         "url": "https://astreo.units.it/",
-        "description": "Sistemi di AI per applicazioni aerospaziali, navigazione autonoma per rover planetari e droni e previsione dei detriti spaziali."
-      },
-      {
-        "title": "Claude Code AI Pipeline Portfolio",
-        "period": "2026",
-        "url": "https://github.com/DottorBooom/dottorbooom.github.io",
-        "description": "Pipeline di sviluppo spec-driven assistita da AI e costruita con Claude Code: specifiche numerate, istruzioni di progetto per l'agente e skill personalizzate guidano l'implementazione e la verifica automatica (validazione JSON, controlli su percorsi e privacy, smoke test HTTP). Il risultato è questo sito bilingue senza dipendenze (HTML, CSS, vanilla JS), con tutti i contenuti in un unico livello dati JSON separato dalla presentazione."
+        "location": null,
+        "description": "Sistemi di AI per applicazioni aerospaziali, navigazione autonoma per rover planetari/droni e previsione dei detriti spaziali."
       },
       {
         "title": "Tesi Triennale – Ottimizzazione Energetica di Smart-Home con l'AI",
         "period": "2025",
         "url": null,
-        "description": "Progettazione e implementazione di Recursive Neural Network (RNN) online per l'ottimizzazione energetica e la sostenibilità di un appartamento."
+        "location": null,
+        "description": "Recursive Neural Network (RNN) online per l'ottimizzazione energetica e la sostenibilità di un appartamento."
       }
     ],
     "outreach": [
       {
-        "title": "Maker Faire Roma",
+        "title": "Maker Faire Roma – Volontario di Divulgazione Scientifica",
         "period": "2026/10",
+        "url": null,
         "location": null,
-        "description": "Presentazione al pubblico dei progetti di AI aerospaziale di ASTREO."
+        "description": "Presentazione al pubblico dei progetti aerospaziali di ASTREO."
       },
       {
-        "title": "58ª Regata Barcolana – UniTS",
+        "title": "58ª Regata Barcolana – Volontario di Divulgazione Scientifica",
         "period": "2026/10",
+        "url": null,
         "location": null,
-        "description": "Rappresentanza dell'Università di Trieste e dello stand di ricerca aerospaziale ASTREO."
+        "description": "Rappresentanza dell'Università di Trieste e del team di ricerca aerospaziale ASTREO."
       },
       {
-        "title": "Trieste Next – \"La mente in gioco\"",
+        "title": "Trieste Next – \"La mente in gioco\" – Volontario",
         "period": "2026/09",
+        "url": null,
         "location": null,
-        "description": "Dimostrazioni dal vivo e interattive di controllo del cursore tramite Brain-Computer Interface (BCI / cuffia EEG)."
+        "description": "Dimostrazioni interattive di controllo del cursore tramite Brain-Computer Interface (BCI / cuffia EEG)."
       },
       {
-        "title": "Fantasia 00",
+        "title": "Fantasia 00 – Volontario per Eventi",
         "period": null,
+        "url": null,
         "location": "Bergamo",
         "description": "Volontario nell'organizzazione di eventi comunitari e culturali."
       }
@@ -304,7 +305,7 @@
         "period": "2025/04 – Presente",
         "grade": null,
         "level": "Livello EQF 7",
-        "focus": "Deep Learning avanzato, Metodi Kernel, Computer Vision, NLP, Data Mining, ML Probabilistico, Reinforcement Learning, MLOps e scalabilità HPC/Cloud, AI Spiegabile e Neuro-Simbolica, Simulation Intelligence."
+        "focus": "Deep Learning, Metodi Kernel, Computer Vision, NLP, Data Mining, ML Probabilistico, Reinforcement Learning, MLOps & HPC/Cloud, AI Spiegabile & Neuro-Simbolica, Simulation Intelligence."
       },
       {
         "degree": "Laurea Triennale in Intelligenza Artificiale e Analisi dei Dati",
@@ -312,20 +313,21 @@
         "period": "2021/10 – 2025/04",
         "grade": "91/110",
         "level": "Livello EQF 6",
-        "focus": "Programmazione avanzata (Python, C), Strutture Dati, Algoritmi di Ottimizzazione, Machine Learning, Analisi Numerica, Teoria dell'Informazione, Meccanica Quantistica."
+        "focus": "Python, C, Strutture Dati, Algoritmi di Ottimizzazione, Machine Learning, Analisi Numerica, Teoria dell'Informazione, Meccanica Quantistica."
       }
     ],
     "skills": {
       "programming": ["Python (Avanzato)", "C++", "C", "R", "MATLAB", "Java", "PHP", "Bash", "SQL", "LaTeX", "Markdown"],
-      "ai": ["Machine Learning", "Deep Learning", "Reinforcement Learning", "Inverse RL", "Computer Vision", "NLP", "Data Mining", "Ottimizzazione di Algoritmi", "Programmazione Parallela"],
-      "tools": ["Linux", "Docker", "HPC", "Git", "VS Code", "Jupyter", "Google Colab", "Autodesk Fusion"],
+      "ai": ["Machine Learning", "Deep Learning", "Reinforcement Learning", "Inverse Reinforcement Learning", "Analisi & Visualizzazione dei Dati", "NLP", "Computer Vision", "Ottimizzazione di Algoritmi", "Programmazione Parallela"],
+      "tools": ["Linux", "Windows", "Docker", "HPC", "Git", "VS Code", "Jupyter Notebook", "Google Colab", "Autodesk Fusion"],
+      "software": ["Microsoft Teams", "Microsoft Office", "Discord", "Skype", "Zoom"],
       "languages": ["Italiano (Madrelingua)", "Inglese (B2)", "Francese (A2)"],
       "certifications": [
-        "Career Essentials in Generative AI (Microsoft & LinkedIn, 2026)",
-        "EUCIP IT Administrator (AICA, 2021)",
-        "IT Essentials: PC Hardware and Software (Cisco, 2019)",
-        "Sicurezza sul Lavoro – Rischio Medio (2019)",
-        "ICDL Base (AICA, 2016)"
+        "Career Essentials in Generative AI (Microsoft & LinkedIn, 2026/07)",
+        "EUCIP IT Administrator (AICA, 2021/05)",
+        "IT Essentials: PC Hardware and Software (Cisco, 2019/08)",
+        "Sicurezza sul Lavoro – Rischio Medio (IISS Ettore Majorana, 2019/05)",
+        "ICDL Base (AICA, 2016/01)"
       ]
     }
   }

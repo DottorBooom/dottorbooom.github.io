@@ -1,14 +1,20 @@
-# Personal source documents (may contain phone number / private data)
+# Build output and dependencies
+node_modules/
+dist/
+.astro/
+
+# Secrets
+.env
+.env*
+
+# Personal source documents (may contain private data)
 MyCV-Work.pdf
 
 # Claude Code files (kept local, not published)
 CLAUDE.md
 .claude/
 specs/
-
-# Secrets
-.env
-.env.*
+.claude/settings.local.json
 
 # OS
 .DS_Store
@@ -21,6 +27,6 @@ desktop.ini
 *.swp
 *~
 
-# Python (local http.server)
-__pycache__/
-*.pyc
+# Logs
+*.log
+npm-debug.log*

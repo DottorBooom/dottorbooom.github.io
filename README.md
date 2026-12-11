@@ -1,30 +1,33 @@
 # dottorbooom.github.io
 
-Personal portfolio of Davide Martinelli. Static site: plain HTML, CSS and vanilla JS, with no dependencies and no build step.
+Personal portfolio of Davide Martinelli, built with Astro, TypeScript and Tailwind CSS. The output is a fully static site deployed to GitHub Pages by GitHub Actions.
 
 ## Structure
 
-- `index.html` — single-page layout
-- `css/styles.css` — dark theme
-- `js/app.js` — renders `data/cv.json` and handles the EN/IT toggle
-- `data/cv.json` — all content, in English (`en`) and Italian (`it`)
+- `src/data/cv.json`: all content, in English (`en`) and Italian (`it`), with the same shape in both
+- `src/types/cv.ts`: TypeScript types for the CV data (`astro check` validates the JSON against them)
+- `src/pages/index.astro`: the single page; both languages are rendered statically
+- `src/layouts/Layout.astro`: HTML shell, SEO tags, and the EN/IT switch script
+- `src/components/`: header, cards and helpers
+- `src/styles/global.css`: Tailwind import and dark-theme colors
+- `.github/workflows/deploy.yml`: type-check, build and deploy on every push to `main`
 
-To change any text, edit `data/cv.json` (keep both languages in sync).
+To change any text, edit `src/data/cv.json` and keep both languages in sync.
 
-## Run locally
+## Development
 
-`fetch()` does not work over `file://`, so serve the folder over HTTP:
+Requires Node.js 22 or later.
 
 ```bash
-python3 -m http.server 8000
+npm install
+npm run dev        # local dev server at http://localhost:4321
+npx astro check    # type-check .astro/.ts files and cv.json
+npm run build      # static build into dist/
+npm run preview    # serve dist/ locally
 ```
 
-Then open <http://localhost:8000>.
+## Deployment
 
-## Publish on GitHub Pages
+Pushing to `main` runs `.github/workflows/deploy.yml`, which publishes `dist/` to https://dottorbooom.github.io/. In the repository's **Settings → Pages**, the source must be **GitHub Actions**.
 
-1. Push the repository to GitHub (named `dottorbooom.github.io` for a root domain, or any name for `/<repo-name>/`).
-2. In **Settings → Pages**, choose **Deploy from a branch**, branch `main`, folder `/ (root)`.
-3. The site goes live at `https://dottorbooom.github.io/` after a minute or so.
-
-All asset paths are relative, so it works at both a domain root and a subfolder.
+The previous static version (plain HTML/CSS/JS) is tagged `v1.0-static`.

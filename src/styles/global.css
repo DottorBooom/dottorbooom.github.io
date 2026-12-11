@@ -1,0 +1,58 @@
+@import "tailwindcss";
+
+/* Dark theme tokens (same palette as the static v1 site). Each --color-*
+   becomes a Tailwind utility: bg-bg, bg-surface, border-line, text-fg,
+   text-muted, text-accent. */
+@theme {
+  --color-bg: #0b0e14;
+  --color-surface: #131822;
+  --color-line: #232a3b;
+  --color-fg: #e6edf3;
+  --color-muted: #8b949e;
+  --color-accent: #38bdf8;
+
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* ---- Language switching (EN default, IT toggle) ----
+   Both languages are rendered statically. Wrappers marked data-i18n-lang
+   take no box of their own (display: contents) and the inactive language is
+   hidden based on <html data-active-lang>, which an inline <head> script sets
+   before first paint. These rules are unlayered on purpose so they win over
+   Tailwind's `hidden` utility, which only matters when no CSS overrides it. */
+[data-i18n-lang] {
+  display: contents;
+}
+html:not([data-active-lang="it"]) [data-i18n-lang="it"],
+html[data-active-lang="it"] [data-i18n-lang="en"] {
+  display: none;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    color-scheme: dark;
+  }
+
+  a {
+    color: var(--color-accent);
+    text-decoration: none;
+  }
+  a:hover,
+  a:focus-visible {
+    text-decoration: underline;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}

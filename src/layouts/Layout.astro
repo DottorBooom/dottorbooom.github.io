@@ -1,0 +1,77 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+
+<!doctype html>
+<html lang="en" data-active-lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="it_IT" />
+    <meta name="twitter:card" content="summary" />
+
+    <!-- Anti-FOUC: pick the language before first paint. -->
+    <script is:inline>
+      (function () {
+        var lang = 'en';
+        try {
+          if (localStorage.getItem('portfolio_lang') === 'it') lang = 'it';
+        } catch (e) {}
+        var root = document.documentElement;
+        root.setAttribute('data-active-lang', lang);
+        root.lang = lang;
+      })();
+    </script>
+  </head>
+  <body class="bg-bg font-sans leading-relaxed text-fg antialiased">
+    <slot />
+
+    <script>
+      type Lang = 'en' | 'it';
+      const STORAGE_KEY = 'portfolio_lang';
+      const root = document.documentElement;
+      const button = document.getElementById('lang-toggle');
+
+      const current = (): Lang => (root.dataset.activeLang === 'it' ? 'it' : 'en');
+
+      // The button text switches via CSS (one span per language);
+      // only its accessible name needs updating here.
+      function apply(lang: Lang): void {
+        root.dataset.activeLang = lang;
+        root.lang = lang;
+        const label = lang === 'en' ? button?.dataset.labelEn : button?.dataset.labelIt;
+        if (button && label) button.setAttribute('aria-label', label);
+      }
+
+      apply(current());
+
+      button?.addEventListener('click', () => {
+        const next: Lang = current() === 'en' ? 'it' : 'en';
+        apply(next);
+        try {
+          localStorage.setItem(STORAGE_KEY, next);
+        } catch {
+          /* storage unavailable: the switch still works for this visit */
+        }
+      });
+    </script>
+  </body>
+</html>

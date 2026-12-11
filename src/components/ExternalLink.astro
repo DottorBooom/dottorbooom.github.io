@@ -1,0 +1,30 @@
+---
+interface Props {
+  href: string;
+  /** Screen-reader note announced for links that open a new tab. */
+  newTabLabel: string;
+  class?: string;
+}
+
+const { href, newTabLabel, class: className } = Astro.props;
+const isSafe = /^(https?:|mailto:)/i.test(href);
+const isWeb = /^https?:/i.test(href);
+---
+
+{
+  isSafe ? (
+    <a
+      href={href}
+      class={className}
+      target={isWeb ? '_blank' : undefined}
+      rel={isWeb ? 'noopener noreferrer' : undefined}
+    >
+      <slot />
+      {isWeb && <span class="sr-only"> {newTabLabel}</span>}
+    </a>
+  ) : (
+    <span class={className}>
+      <slot />
+    </span>
+  )
+}
