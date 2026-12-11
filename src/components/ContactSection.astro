@@ -1,0 +1,40 @@
+---
+import Band from './Band.astro';
+import LangBlock from './LangBlock.astro';
+import ExternalLink from './ExternalLink.astro';
+import { LANGS, type CvData } from '../types/cv';
+
+interface Props {
+  cv: CvData;
+}
+
+const { cv } = Astro.props;
+
+const display = (url: string): string => url.replace(/^(https?:\/\/|mailto:)/i, '').replace(/\/$/, '');
+---
+
+<Band id="contact" marker="05" heading="contact" cv={cv} tone="alt">
+  {
+    LANGS.map((lang) => {
+      const t = cv[lang];
+      return (
+        <LangBlock lang={lang}>
+          <ul class="grid gap-3 md:grid-cols-3">
+            {t.profile.links.map((link) => (
+              <li>
+                <ExternalLink
+                  href={link.url}
+                  newTabLabel={t.ui.labels.newTab}
+                  class="block rounded-lg border border-line bg-surface p-4 font-mono hover:border-accent hover:no-underline"
+                >
+                  <span class="block text-sm font-bold">{link.label}</span>
+                  <span class="mt-1 block text-xs break-all text-muted">{display(link.url)}</span>
+                </ExternalLink>
+              </li>
+            ))}
+          </ul>
+        </LangBlock>
+      );
+    })
+  }
+</Band>

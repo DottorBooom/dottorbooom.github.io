@@ -7,9 +7,10 @@ Personal portfolio of Davide Martinelli, built with Astro, TypeScript and Tailwi
 - `src/data/cv.json`: all content, in English (`en`) and Italian (`it`), with the same shape in both
 - `src/types/cv.ts`: TypeScript types for the CV data (`astro check` validates the JSON against them)
 - `src/pages/index.astro`: the single page; both languages are rendered statically
-- `src/layouts/Layout.astro`: HTML shell, SEO tags, and the EN/IT switch script
-- `src/components/`: header, cards and helpers
-- `src/styles/global.css`: Tailwind import and dark-theme colors
+- `src/layouts/Layout.astro`: HTML shell, SEO tags, and the EN/IT switch script (also updates title, meta description and aria-labels)
+- `src/components/`: header, hero, one component per section (timeline, bento grid, education, skills matrix, contact) and the pixel-art `DottorBooomBot` canvas
+- `src/styles/global.css`: Tailwind import, dark-theme colors and language-switch rules
+- `public/favicon.svg`: favicon
 - `.github/workflows/deploy.yml`: type-check, build and deploy on every push to `main`
 
 To change any text, edit `src/data/cv.json` and keep both languages in sync.

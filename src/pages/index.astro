@@ -1,197 +1,35 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
-import LangBlock from '../components/LangBlock.astro';
-import SectionCard from '../components/SectionCard.astro';
-import ExternalLink from '../components/ExternalLink.astro';
+import Hero from '../components/Hero.astro';
+import TimelineSection from '../components/TimelineSection.astro';
+import BentoProjects from '../components/BentoProjects.astro';
+import EducationSection from '../components/EducationSection.astro';
+import SkillsMatrix from '../components/SkillsMatrix.astro';
+import ContactSection from '../components/ContactSection.astro';
 import cvJson from '../data/cv.json';
-import { LANGS, type CvData, type SkillGroup } from '../types/cv';
+import type { CvData, CvJsonShape } from '../types/cv';
 
-// Annotating the import makes `astro check` validate cv.json against the types.
-const cv: CvData = cvJson;
+// `satisfies` makes `astro check` validate cv.json against the types; the cast only
+// narrows the `kind` strings, which JSON imports cannot express as literal unions.
+const cv = cvJson satisfies CvJsonShape as CvData;
 
-const skillOrder: SkillGroup[] = ['programming', 'ai', 'tools', 'software', 'languages', 'certifications'];
 const year = new Date().getFullYear();
-
-const h2 = 'mb-4 border-b border-line pb-2 text-[1.4rem] font-bold';
-const h3Sub = 'mt-6 mb-3 font-mono text-[0.85rem] font-semibold tracking-wider text-muted uppercase';
-const section = 'pt-10 pb-2';
 ---
 
-<Layout title={`${cv.en.profile.name} — Portfolio`} description={cv.en.profile.bio}>
-  <Header name={cv.en.profile.name} ui={{ en: cv.en.ui, it: cv.it.ui }} />
+<Layout meta={{ en: cv.en.ui.meta, it: cv.it.ui.meta }}>
+  <Header handle={cv.en.profile.handle} ui={{ en: cv.en.ui, it: cv.it.ui }} />
 
-  <main class="mx-auto w-full max-w-[860px] px-4">
-    <section id="about" class="pt-12 pb-2">
-      {
-        LANGS.map((lang) => {
-          const p = cv[lang].profile;
-          return (
-            <LangBlock lang={lang}>
-              <h1 class="mb-2 text-[clamp(2rem,6vw,3rem)] leading-tight font-bold">{p.name}</h1>
-              <p class="my-1 font-mono text-accent">{p.role}</p>
-              <p class="my-1 font-mono text-muted">{p.location}</p>
-              <p class="mt-4 max-w-[65ch]">{p.bio}</p>
-            </LangBlock>
-          );
-        })
-      }
-    </section>
-
-    <section id="experience" class={section}>
-      {
-        LANGS.map((lang) => {
-          const t = cv[lang];
-          return (
-            <LangBlock lang={lang}>
-              <h2 class={h2}>{t.ui.headings.experience}</h2>
-              <div class="grid gap-3">
-                {t.experience.map((x) => (
-                  <SectionCard
-                    level="h3"
-                    title={x.title}
-                    organization={x.organization}
-                    organizationUrl={x.url}
-                    period={x.period}
-                    meta={[x.location]}
-                    description={x.description}
-                    newTabLabel={t.ui.labels.newTab}
-                  />
-                ))}
-              </div>
-            </LangBlock>
-          );
-        })
-      }
-    </section>
-
-    <section id="projects" class={section}>
-      {
-        LANGS.map((lang) => {
-          const t = cv[lang];
-          return (
-            <LangBlock lang={lang}>
-              <h2 class={h2}>{t.ui.headings.projects}</h2>
-              <h3 class={h3Sub}>{t.ui.headings.researchTeams}</h3>
-              <div class="grid gap-3">
-                {t.projects.map((x) => (
-                  <SectionCard
-                    level="h4"
-                    title={x.title}
-                    url={x.url}
-                    period={x.period}
-                    meta={[x.location]}
-                    description={x.description}
-                    newTabLabel={t.ui.labels.newTab}
-                  />
-                ))}
-              </div>
-              <h3 class={h3Sub}>{t.ui.headings.outreach}</h3>
-              <div class="grid gap-3">
-                {t.outreach.map((x) => (
-                  <SectionCard
-                    level="h4"
-                    title={x.title}
-                    url={x.url}
-                    period={x.period}
-                    meta={[x.location]}
-                    description={x.description}
-                    newTabLabel={t.ui.labels.newTab}
-                  />
-                ))}
-              </div>
-            </LangBlock>
-          );
-        })
-      }
-    </section>
-
-    <section id="education" class={section}>
-      {
-        LANGS.map((lang) => {
-          const t = cv[lang];
-          return (
-            <LangBlock lang={lang}>
-              <h2 class={h2}>{t.ui.headings.education}</h2>
-              <div class="grid gap-3">
-                {t.education.map((x) => (
-                  <SectionCard
-                    level="h3"
-                    title={x.degree}
-                    organization={x.institution}
-                    period={x.period}
-                    meta={[x.level, x.grade ? `${t.ui.labels.grade}: ${x.grade}` : null]}
-                    notes={[`${t.ui.labels.focus}: ${x.focus}`]}
-                    newTabLabel={t.ui.labels.newTab}
-                  />
-                ))}
-              </div>
-            </LangBlock>
-          );
-        })
-      }
-    </section>
-
-    <section id="skills" class={section}>
-      {
-        LANGS.map((lang) => {
-          const t = cv[lang];
-          return (
-            <LangBlock lang={lang}>
-              <h2 class={h2}>{t.ui.headings.skills}</h2>
-              <div class="grid gap-4">
-                {skillOrder.map((group) => (
-                  <div>
-                    <h3 class="mb-2 font-mono text-[0.85rem] font-semibold text-muted">{t.ui.skillGroups[group]}</h3>
-                    <ul class="flex flex-wrap gap-1.5">
-                      {t.skills[group].map((item) => (
-                        <li
-                          class:list={[
-                            'border border-line bg-bg px-2.5 py-0.5 font-mono text-[0.8rem]',
-                            group === 'certifications' ? 'rounded-lg' : 'rounded-full',
-                          ]}
-                        >
-                          {item}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                ))}
-              </div>
-            </LangBlock>
-          );
-        })
-      }
-    </section>
-
-    <section id="contact" class={section}>
-      {
-        LANGS.map((lang) => {
-          const t = cv[lang];
-          return (
-            <LangBlock lang={lang}>
-              <h2 class={h2}>{t.ui.headings.contact}</h2>
-              <ul class="flex flex-wrap gap-3">
-                {t.profile.links.map((link) => (
-                  <li>
-                    <ExternalLink
-                      href={link.url}
-                      newTabLabel={t.ui.labels.newTab}
-                      class="inline-block rounded-lg border border-line bg-surface px-4 py-2 font-mono hover:border-accent hover:no-underline"
-                    >
-                      {link.label}
-                    </ExternalLink>
-                  </li>
-                ))}
-              </ul>
-            </LangBlock>
-          );
-        })
-      }
-    </section>
+  <main>
+    <Hero cv={cv} />
+    <TimelineSection cv={cv} />
+    <BentoProjects cv={cv} />
+    <EducationSection cv={cv} />
+    <SkillsMatrix cv={cv} />
+    <ContactSection cv={cv} />
   </main>
 
-  <footer class="mt-12 border-t border-line py-6 text-[0.8rem]">
-    <div class="mx-auto w-full max-w-[860px] px-4 font-mono text-muted">&copy; {year} {cv.en.profile.name}</div>
+  <footer class="border-t border-line bg-bg py-6 text-[0.8rem]">
+    <div class="mx-auto w-full max-w-5xl px-4 font-mono text-muted">&copy; {year} {cv.en.profile.name}</div>
   </footer>
 </Layout>

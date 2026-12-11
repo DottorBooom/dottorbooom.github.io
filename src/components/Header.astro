@@ -3,22 +3,29 @@ import LangBlock from './LangBlock.astro';
 import { LANGS, type Lang, type UiStrings } from '../types/cv';
 
 interface Props {
-  name: string;
+  handle: string;
   ui: Record<Lang, UiStrings>;
 }
 
-const { name, ui } = Astro.props;
+const { handle, ui } = Astro.props;
 
 const sections = ['about', 'experience', 'projects', 'education', 'skills', 'contact'] as const;
 ---
 
-<header class="sticky top-0 z-10 border-b border-line bg-bg/90 backdrop-blur-sm">
+<header class="sticky top-0 z-20 border-b border-line bg-bg/90 backdrop-blur-sm">
   <div
-    class="mx-auto flex min-h-14 w-full max-w-[860px] flex-wrap items-center gap-x-4 gap-y-2 px-4 py-2 md:flex-nowrap md:justify-between"
+    class="mx-auto flex min-h-14 w-full max-w-5xl flex-wrap items-center gap-x-4 gap-y-2 px-4 py-2 md:flex-nowrap md:justify-between"
   >
-    <a href="#about" class="mr-auto font-bold text-fg hover:no-underline md:mr-0">{name}</a>
+    <a href="#about" class="mr-auto font-mono font-bold text-fg hover:no-underline md:mr-0">
+      <span class="text-accent" aria-hidden="true">&gt;_ </span>{handle}
+    </a>
 
-    <nav aria-label="Main" class="order-3 flex w-full flex-wrap gap-x-4 gap-y-1 text-[0.9rem] md:order-none md:w-auto">
+    <nav
+      aria-label={ui.en.labels.mainNav}
+      data-aria-en={ui.en.labels.mainNav}
+      data-aria-it={ui.it.labels.mainNav}
+      class="order-3 flex w-full flex-wrap gap-x-4 gap-y-1 text-[0.9rem] md:order-none md:w-auto"
+    >
       {
         sections.map((id) => (
           <a href={`#${id}`} class="text-muted hover:text-accent hover:no-underline focus-visible:text-accent">
@@ -32,14 +39,14 @@ const sections = ['about', 'experience', 'projects', 'education', 'skills', 'con
       }
     </nav>
 
-    <!-- Shows the language you switch TO: "IT" while English is active. -->
+    {/* Shows the language you switch TO: "IT" while English is active. */}
     <button
       type="button"
       id="lang-toggle"
       class="cursor-pointer rounded-lg border border-accent px-3 py-1.5 font-mono text-[0.85rem] font-bold text-accent hover:bg-accent hover:text-bg focus-visible:bg-accent focus-visible:text-bg"
       aria-label={ui.en.labels.switchLang}
-      data-label-en={ui.en.labels.switchLang}
-      data-label-it={ui.it.labels.switchLang}
+      data-aria-en={ui.en.labels.switchLang}
+      data-aria-it={ui.it.labels.switchLang}
     >
       <LangBlock lang="en" as="span">IT</LangBlock>
       <LangBlock lang="it" as="span">EN</LangBlock>

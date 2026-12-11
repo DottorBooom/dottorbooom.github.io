@@ -1,32 +1,37 @@
 ---
 import '../styles/global.css';
+import type { Lang } from '../types/cv';
 
 interface Props {
-  title: string;
-  description: string;
+  /** Localized document title and description; English is the static default. */
+  meta: Record<Lang, { title: string; description: string }>;
 }
 
-const { title, description } = Astro.props;
+const { meta } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
+const favicon = `${import.meta.env.BASE_URL}favicon.svg`;
 ---
 
 <!doctype html>
-<html lang="en" data-active-lang="en">
+<html lang="en" data-active-lang="en" class="motion-safe:scroll-smooth">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="dark" />
-    <title>{title}</title>
-    <meta name="description" content={description} />
+    <title>{meta.en.title}</title>
+    <meta name="description" content={meta.en.description} />
     <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href={favicon} />
 
     <meta property="og:type" content="website" />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
+    <meta property="og:title" content={meta.en.title} />
+    <meta property="og:description" content={meta.en.description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:locale" content="en_US" />
     <meta property="og:locale:alternate" content="it_IT" />
     <meta name="twitter:card" content="summary" />
+
+    <script type="application/json" id="i18n-meta" is:inline set:html={JSON.stringify(meta)} />
 
     <!-- Anti-FOUC: pick the language before first paint. -->
     <script is:inline>
@@ -45,20 +50,54 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <slot />
 
     <script>
-      type Lang = 'en' | 'it';
+      import type { Lang } from '../types/cv';
+
+      interface LangMeta {
+        title: string;
+        description: string;
+      }
+
       const STORAGE_KEY = 'portfolio_lang';
       const root = document.documentElement;
       const button = document.getElementById('lang-toggle');
 
+      function readMeta(): Record<Lang, LangMeta> | null {
+        const raw = document.getElementById('i18n-meta')?.textContent;
+        if (!raw) return null;
+        try {
+          return JSON.parse(raw) as Record<Lang, LangMeta>;
+        } catch {
+          return null;
+        }
+      }
+
+      const meta = readMeta();
       const current = (): Lang => (root.dataset.activeLang === 'it' ? 'it' : 'en');
 
-      // The button text switches via CSS (one span per language);
-      // only its accessible name needs updating here.
+      function setContent(selector: string, value: string): void {
+        document.querySelector(selector)?.setAttribute('content', value);
+      }
+
+      // Button text switches via CSS (one span per language); everything that
+      // cannot be hidden with CSS (title, meta tags, aria-labels) is updated here.
       function apply(lang: Lang): void {
         root.dataset.activeLang = lang;
         root.lang = lang;
-        const label = lang === 'en' ? button?.dataset.labelEn : button?.dataset.labelIt;
-        if (button && label) button.setAttribute('aria-label', label);
+
+        document.querySelectorAll<HTMLElement>('[data-aria-en]').forEach((el) => {
+          const label = lang === 'it' ? el.dataset.ariaIt : el.dataset.ariaEn;
+          if (label) el.setAttribute('aria-label', label);
+        });
+
+        const m = meta?.[lang];
+        if (m) {
+          document.title = m.title;
+          setContent('meta[name="description"]', m.description);
+          setContent('meta[property="og:title"]', m.title);
+          setContent('meta[property="og:description"]', m.description);
+        }
+        setContent('meta[property="og:locale"]', lang === 'it' ? 'it_IT' : 'en_US');
+        setContent('meta[property="og:locale:alternate"]', lang === 'it' ? 'en_US' : 'it_IT');
       }
 
       apply(current());

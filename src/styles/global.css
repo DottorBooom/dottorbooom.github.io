@@ -1,15 +1,17 @@
 @import "tailwindcss";
 
-/* Dark theme tokens (same palette as the static v1 site). Each --color-*
-   becomes a Tailwind utility: bg-bg, bg-surface, border-line, text-fg,
-   text-muted, text-accent. */
+/* Dark theme tokens. Each --color-* becomes a Tailwind utility: bg-bg,
+   bg-band (alternate section band), bg-surface, border-line, text-fg,
+   text-muted, text-accent, text-amber. */
 @theme {
   --color-bg: #0b0e14;
+  --color-band: #0f141d;
   --color-surface: #131822;
   --color-line: #232a3b;
   --color-fg: #e6edf3;
   --color-muted: #8b949e;
   --color-accent: #38bdf8;
+  --color-amber: #f59e0b;
 
   --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -20,7 +22,7 @@
    take no box of their own (display: contents) and the inactive language is
    hidden based on <html data-active-lang>, which an inline <head> script sets
    before first paint. These rules are unlayered on purpose so they win over
-   Tailwind's `hidden` utility, which only matters when no CSS overrides it. */
+   Tailwind utilities (including `hidden` on the raw Italian blocks). */
 [data-i18n-lang] {
   display: contents;
 }
@@ -29,10 +31,19 @@ html[data-active-lang="it"] [data-i18n-lang="en"] {
   display: none;
 }
 
+/* Subtle technical dot grid, very low contrast. */
+.bg-tech-grid {
+  background-image: radial-gradient(rgb(139 148 158 / 0.16) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+/* Crisp pixel art for the canvas bot. */
+.pixelated {
+  image-rendering: pixelated;
+}
+
 @layer base {
   html {
-    scroll-behavior: smooth;
-    scroll-padding-top: 5rem;
     color-scheme: dark;
   }
 
@@ -48,11 +59,5 @@ html[data-active-lang="it"] [data-i18n-lang="en"] {
   :focus-visible {
     outline: 2px solid var(--color-accent);
     outline-offset: 2px;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    html {
-      scroll-behavior: auto;
-    }
   }
 }

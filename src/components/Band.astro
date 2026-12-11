@@ -1,0 +1,37 @@
+---
+import LangBlock from './LangBlock.astro';
+import { LANGS, type CvData, type UiStrings } from '../types/cv';
+
+interface Props {
+  id: string;
+  /** Two-digit marker shown as "01 // TITLE". */
+  marker: string;
+  heading: keyof UiStrings['headings'];
+  cv: CvData;
+  /** "alt" uses the slightly lighter band color. */
+  tone?: 'base' | 'alt';
+}
+
+const { id, marker, heading, cv, tone = 'base' } = Astro.props;
+---
+
+<section id={id} aria-labelledby={`${id}-title`} class:list={['scroll-mt-32 py-14 md:scroll-mt-20', tone === 'alt' ? 'bg-band' : 'bg-bg']}>
+  <div class="mx-auto w-full max-w-5xl px-4">
+    <h2
+      id={`${id}-title`}
+      class="mb-8 flex flex-wrap items-baseline gap-x-3 border-b border-line pb-3 font-mono text-lg font-bold tracking-widest uppercase"
+    >
+      <span class="text-accent" aria-hidden="true">{marker} //</span>
+      <span class="text-fg">
+        {
+          LANGS.map((lang) => (
+            <LangBlock lang={lang} as="span">
+              {cv[lang].ui.headings[heading]}
+            </LangBlock>
+          ))
+        }
+      </span>
+    </h2>
+    <slot />
+  </div>
+</section>
