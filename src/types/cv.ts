@@ -18,75 +18,92 @@ export interface Profile {
   links: ProfileLink[];
 }
 
-export interface Experience {
+export type DiagramType = 'astreo' | 'thesis' | 'ictp' | 'hackathon';
+
+export type MediaType = 'image' | 'video' | 'pdf';
+
+/** A real file under public/ (path relative to it, e.g. "media/demo.mp4"). */
+export interface MediaItem {
+  type: MediaType;
+  src: string;
+  caption: string;
+}
+
+export interface ProjectCaseStudy {
+  id: string;
   title: string;
   organization: string;
-  url: string | null;
-  /** Omitted when the official CV gives no dates (e.g. private tutoring). */
-  period?: string;
-  location: string | null;
+  period: string;
+  category: string;
+  problem: string;
+  architecture: string;
+  outcome: string;
+  techStack: string[];
+  diagramType: DiagramType;
+  externalUrl?: string;
+  media?: MediaItem[];
+}
+
+export interface ExperienceItem {
+  role: string;
+  company: string;
+  companyUrl?: string;
+  period: string;
+  location: string;
   bullets: string[];
 }
 
-/**
- * featured: main research / thesis tiles; outreach: compact volunteering
- * tiles; community: full-width compact tile.
- */
-export type ProjectKind = 'featured' | 'outreach' | 'community';
-
-export interface Project {
-  kind: ProjectKind;
+export interface OutreachItem {
   title: string;
-  period: string | null;
-  url: string | null;
-  location: string | null;
+  eventOrOrg: string;
+  period: string;
+  location: string;
   description: string;
-  note: string | null;
 }
 
-export interface Education {
+export interface EducationItem {
   degree: string;
   institution: string;
   period: string;
-  grade: string | null;
-  level: string;
-  thesis: string | null;
+  location: string;
+  grade?: string;
+  thesis?: string;
   focus: string[];
+}
+
+export interface SkillGroup {
+  name: string;
+  items: string[];
 }
 
 export interface LanguageSkill {
   name: string;
-  /** Short level shown next to the name: "Native", "B2", "A2". */
+  /** Short level shown next to the name: "Native", "B2", "A2/A1". */
   level: string;
-  /** Extra per-skill detail, e.g. "A2 comprehension · A1 spoken & written". */
+  /** Extra per-skill detail, e.g. "A2 Comprehension · A1 Spoken & Written". */
   detail: string | null;
   /** Filled segments of the level bar, out of 6 (A1..C2 / native). */
   segments: number;
 }
 
-export interface Certification {
+export interface CertificationItem {
   name: string;
   issuer: string;
   date: string;
 }
 
-export interface DigitalCompetence {
-  title: string;
-  result: string;
-  areas: string[];
-}
-
 export interface Skills {
-  programming: string[];
-  ai: string[];
-  tools: string[];
-  software: string[];
+  groups: SkillGroup[];
   languages: LanguageSkill[];
-  certifications: Certification[];
-  digitalCompetence: DigitalCompetence;
+  certifications: CertificationItem[];
 }
 
-export type TechSkillGroup = 'programming' | 'ai' | 'tools' | 'software';
+export interface DiagramStrings {
+  /** Accessible description of the whole diagram. */
+  alt: string;
+  /** Node labels, in the order CaseStudyDiagram.astro draws them. */
+  nodes: string[];
+}
 
 export interface BotStrings {
   /** Accessible name of the bot button. */
@@ -104,28 +121,32 @@ export interface UiStrings {
     description: string;
   };
   nav: {
-    about: string;
-    experience: string;
     projects: string;
+    experience: string;
     education: string;
     skills: string;
     contact: string;
   };
   headings: {
-    experience: string;
     projects: string;
+    experience: string;
     education: string;
     skills: string;
     contact: string;
   };
-  skillBlocks: {
+  subheadings: {
+    work: string;
+    outreach: string;
     technical: string;
     languages: string;
-    digital: string;
     certifications: string;
   };
-  skillGroups: Record<TechSkillGroup, string>;
   labels: {
+    problem: string;
+    architecture: string;
+    outcome: string;
+    techStack: string;
+    projectSite: string;
     grade: string;
     thesis: string;
     location: string;
@@ -135,26 +156,28 @@ export interface UiStrings {
     switchLang: string;
     mainNav: string;
   };
+  diagrams: Record<DiagramType, DiagramStrings>;
   bot: BotStrings;
 }
 
 export interface CvLocale {
   ui: UiStrings;
   profile: Profile;
-  experience: Experience[];
-  projects: Project[];
-  education: Education[];
+  projects: ProjectCaseStudy[];
+  experience: ExperienceItem[];
+  outreach: OutreachItem[];
+  education: EducationItem[];
   skills: Skills;
 }
 
 export type CvData = Record<Lang, CvLocale>;
 
 /**
- * Shape of cv.json as TypeScript infers it: string-literal unions (such as
- * ProjectKind) widen to `string` when a JSON file is imported. Use with
- * `satisfies` to keep every other field fully checked.
+ * Shape of cv.json as TypeScript infers it: string-literal unions widen to
+ * `string` when a JSON file is imported. Use with `satisfies` to keep every
+ * other field fully checked.
  */
-type Widen<T> = T extends ProjectKind
+type Widen<T> = T extends DiagramType | MediaType
   ? string
   : T extends readonly (infer U)[]
     ? Widen<U>[]

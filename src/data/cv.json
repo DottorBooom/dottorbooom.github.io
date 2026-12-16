@@ -2,37 +2,36 @@
   "en": {
     "ui": {
       "meta": {
-        "title": "Davide Martinelli (@DottorBooom) — Data Science & AI Portfolio",
-        "description": "Data Science and Artificial Intelligence Master's student with a strong foundation in Machine Learning, Reinforcement Learning, Statistics, and Software Engineering. Focused on scalable AI solutions, autonomous systems, and algorithmic optimization."
+        "title": "Davide Martinelli (@DottorBooom) — AI, Reinforcement Learning & Autonomous Robotics",
+        "description": "Data Science and Artificial Intelligence Master's student with a strong foundation in Machine Learning, Reinforcement Learning, Statistics, and Software Engineering. Currently developing AI-driven autonomous navigation systems for aerospace robotics, passionate about scalable AI solutions and cutting-edge engineering."
       },
       "nav": {
-        "about": "About",
+        "projects": "Projects",
         "experience": "Experience",
-        "projects": "Projects & Outreach",
         "education": "Education",
         "skills": "Skills",
         "contact": "Contact"
       },
       "headings": {
-        "experience": "Experience",
-        "projects": "Research, Projects & Outreach",
+        "projects": "Featured Projects & Research",
+        "experience": "Experience & Science Outreach",
         "education": "Education",
-        "skills": "Skills, Languages & Certifications",
+        "skills": "Technical Skills, Languages & Certifications",
         "contact": "Contact"
       },
-      "skillBlocks": {
-        "technical": "Technical skills",
+      "subheadings": {
+        "work": "Work Experience",
+        "outreach": "Science Outreach & Educational Volunteering",
+        "technical": "Technical Skills",
         "languages": "Languages",
-        "digital": "Digital competence",
         "certifications": "Certifications"
       },
-      "skillGroups": {
-        "programming": "Programming & Markup",
-        "ai": "AI & Data Science",
-        "tools": "Tools, DevOps & Data",
-        "software": "Core Software"
-      },
       "labels": {
+        "problem": "Problem",
+        "architecture": "Architecture",
+        "outcome": "Outcome",
+        "techStack": "Tech stack",
+        "projectSite": "Project website",
         "grade": "Final grade",
         "thesis": "Thesis",
         "location": "Location",
@@ -41,6 +40,50 @@
         "newTab": "(opens in a new tab)",
         "switchLang": "IT – Switch to Italian",
         "mainNav": "Main navigation"
+      },
+      "diagrams": {
+        "astreo": {
+          "alt": "Architecture: multi-sensor input feeds a ROS 2 stack for navigation of a rover and a drone, validated in Gazebo and RViz inside Docker containers.",
+          "nodes": [
+            "Sensors",
+            "ROS 2 stack",
+            "Navigation",
+            "Rover · Drone",
+            "Gazebo · RViz",
+            "Docker"
+          ]
+        },
+        "thesis": {
+          "alt": "Control loop: thermal load and occupancy feed an online recurrent neural network that adapts the control policy of the apartment, with feedback.",
+          "nodes": [
+            "Thermal load",
+            "Occupancy",
+            "Online RNN",
+            "Control policy",
+            "Apartment",
+            "feedback"
+          ]
+        },
+        "ictp": {
+          "alt": "Inverse reinforcement learning: observed behaviour is used to infer a reward function together with a finite-state controller with memory states.",
+          "nodes": [
+            "Behaviour",
+            "IRL",
+            "Reward",
+            "Finite-State Controller"
+          ]
+        },
+        "hackathon": {
+          "alt": "Iterative pipeline under 12 and 24 hour limits: data exploration, feature engineering, model training and cross-validation.",
+          "nodes": [
+            "Explore",
+            "Features",
+            "Train",
+            "Validate",
+            "iterate",
+            "12h · 24h"
+          ]
+        }
       },
       "bot": {
         "label": "@DottorBooom pixel-art robot: run policy_test.sh and open the lab note",
@@ -54,130 +97,172 @@
     "profile": {
       "handle": "@DottorBooom",
       "name": "Davide Martinelli",
-      "role": "Data Science & AI Master's Student · ML & Reinforcement Learning",
+      "role": "Data Science & AI Master's Student · Autonomous Systems & RL",
       "status": "MSc Data Science & AI @ UniTS",
       "location": "Trieste / Bergamo, Italy",
-      "bio": "Data Science and Artificial Intelligence Master's student with a strong foundation in Machine Learning, Reinforcement Learning, Statistics, and Software Engineering. Focused on scalable AI solutions, autonomous systems, and algorithmic optimization.",
+      "bio": "Data Science and Artificial Intelligence Master's student with a strong foundation in Machine Learning, Reinforcement Learning, Statistics, and Software Engineering. Currently developing AI-driven autonomous navigation systems for aerospace robotics, passionate about scalable AI solutions and cutting-edge engineering.",
       "links": [
-        { "label": "Email", "url": "mailto:davidemartinelli02@gmail.com" },
-        { "label": "GitHub", "url": "https://github.com/DottorBooom" },
-        { "label": "LinkedIn", "url": "https://www.linkedin.com/in/davide-martinelli-b4460325b" }
+        {
+          "label": "Email",
+          "url": "mailto:davidemartinelli02@gmail.com"
+        },
+        {
+          "label": "GitHub",
+          "url": "https://github.com/DottorBooom"
+        },
+        {
+          "label": "LinkedIn",
+          "url": "https://www.linkedin.com/in/davide-martinelli-b4460325b"
+        }
       ]
     },
+    "projects": [
+      {
+        "id": "astreo",
+        "title": "ASTREO — Autonomous Navigation & Space Debris Prediction",
+        "organization": "ASTREO Aerospace Research Team (UniTS)",
+        "period": "2026/09/17 – Current",
+        "category": "Autonomous Robotics",
+        "problem": "Autonomous navigation and decision-making for planetary rovers and drones in unstructured environments, alongside AI-driven space debris trajectory prediction.",
+        "architecture": "ROS 2 robotics stack with multi-sensor integration, simulated and validated in Gazebo and RViz inside reproducible Docker containers using Python and C++.",
+        "outcome": "Active Scientific Performance Team Member developing autonomous exploration pipelines and aerospace AI modules.",
+        "techStack": [
+          "ROS 2",
+          "Gazebo",
+          "RViz",
+          "Sensor Integration",
+          "Python",
+          "C++",
+          "Docker",
+          "Autonomous Systems"
+        ],
+        "diagramType": "astreo",
+        "externalUrl": "https://astreo.units.it/",
+        "media": []
+      },
+      {
+        "id": "thesis",
+        "title": "Smart-Home Energy Optimization using AI (BSc Thesis)",
+        "organization": "University of Trieste — BSc Thesis",
+        "period": "2025/04",
+        "category": "Online Learning",
+        "problem": "Minimizing residential apartment energy consumption while adapting dynamically to shifting thermal loads and occupancy patterns without static rule-based controllers.",
+        "architecture": "Online Recurrent Neural Networks (RNNs) built in Python and PyTorch to model temporal dependencies and adapt control policies in real time.",
+        "outcome": "Successfully defended BSc Thesis (\"Energy optimization of an apartment using AI\"), validating online recurrent learning for smart-home sustainability.",
+        "techStack": [
+          "Python",
+          "PyTorch",
+          "Recurrent Neural Networks (RNNs)",
+          "Time-Series",
+          "Optimization"
+        ],
+        "diagramType": "thesis",
+        "media": []
+      },
+      {
+        "id": "ictp",
+        "title": "Inverse Reinforcement Learning & Finite-State Controllers (ICTP)",
+        "organization": "ICTP — Quantitative Life Sciences Section (Prof. A. Celani)",
+        "period": "2026/06/15 – 2026/10/15",
+        "category": "Reinforcement Learning Research",
+        "problem": "Inferring latent reward functions and compact policies in partially observable sequential decision processes using memory-bounded controllers.",
+        "architecture": "Theoretical and algorithmic investigation of Inverse Reinforcement Learning (IRL) coupled with Finite-State Controllers (FSCs), analyzing existing formulations and optimization bottlenecks.",
+        "outcome": "Completed a 300-hour research internship mapping structural limitations, expressiveness trade-offs, and scalability challenges of FSC-based IRL methods.",
+        "techStack": [
+          "Inverse Reinforcement Learning",
+          "Finite-State Controllers",
+          "Probabilistic ML",
+          "Python",
+          "Statistical Modeling"
+        ],
+        "diagramType": "ictp",
+        "media": []
+      },
+      {
+        "id": "hackathon",
+        "title": "Competitive AI Hackathons (5th & 10th Place)",
+        "organization": "12h & 24h State-of-the-Art AI Challenges",
+        "period": "2025 – 2026",
+        "category": "Competitive AI",
+        "problem": "Building, validating, and iterating end-to-end Machine Learning and AI pipelines on unseen problem statements under strict 12- and 24-hour constraints.",
+        "architecture": "Rapid data exploration, feature engineering, model training, and cross-validation workflows in Python (PyTorch, Scikit-learn, NumPy, Pandas).",
+        "outcome": "Placed 5th and 10th with the team across the last two competitive AI hackathons.",
+        "techStack": [
+          "Python",
+          "PyTorch",
+          "Scikit-learn",
+          "NumPy",
+          "Pandas",
+          "Rapid Prototyping"
+        ],
+        "diagramType": "hackathon",
+        "media": []
+      }
+    ],
     "experience": [
       {
-        "title": "Teaching Assistant – Algorithmic Design",
-        "organization": "University of Trieste",
-        "url": null,
-        "period": "2026/09/29 – Current",
+        "role": "Teaching Assistant – Algorithmic Design",
+        "company": "University of Trieste",
+        "period": "2026/09/29 – 2026/12/22",
         "location": "Trieste, Italy",
         "bullets": [
           "Provide tutoring support for the Algorithmic Design course (9 ECTS) within the Master's Degree in Data Science and Artificial Intelligence.",
-          "Assist students in understanding algorithmic concepts and solving related exercises and problems."
+          "Assist students in understanding course concepts and solving related exercises and problems.",
+          "Assist the professor in conducting and supervising the final examination for the course."
         ]
       },
       {
-        "title": "Research Intern – Inverse Reinforcement Learning",
-        "organization": "ICTP (Quantitative Life Sciences Section, Prof. A. Celani)",
-        "url": null,
+        "role": "Research Intern – Inverse Reinforcement Learning",
+        "company": "ICTP (Quantitative Life Sciences Section, Prof. A. Celani)",
         "period": "2026/06/15 – 2026/10/15",
         "location": "Trieste, Italy",
         "bullets": [
           "Completed a 300-hour research internship in Inverse Reinforcement Learning (IRL), investigating its underlying principles, implementation, and limitations, with a specific focus on Finite-State Controllers (FSCs).",
-          "Reviewed existing literature and analyzed IRL implementations, investigating how FSCs can be leveraged and identifying the key challenges and limitations of these approaches."
+          "Reviewed existing literature and analyzed IRL implementations, investigating how FSCs can be leveraged and identifying key structural challenges."
         ]
       },
       {
-        "title": "Guest Lecturer in Artificial Intelligence",
-        "organization": "High School Lecture (Nicolò Capobianco)",
-        "url": null,
-        "period": "2026/04/08",
+        "role": "Network & IT Infrastructure Specialist",
+        "company": "VM Impianti (Valeriano Martinelli)",
+        "companyUrl": "https://vcard.vmimpianti.eu/#home",
+        "period": "2019/09/02 – 2021/09/01",
         "location": "Bergamo, Italy",
         "bullets": [
-          "Delivered introductory lectures on Artificial Intelligence to high school students.",
-          "Explained core AI concepts, current applications, and ethical considerations.",
-          "Presented technical topics in an accessible and engaging manner for a non-technical audience."
-        ]
-      },
-      {
-        "title": "Network & IT Infrastructure Specialist",
-        "organization": "Valeriano Martinelli",
-        "url": "https://vcard.vmimpianti.eu/#home",
-        "period": "2017/09/01 – 2021/10/01",
-        "location": null,
-        "bullets": [
-          "Managed and maintained the company's IT and network infrastructure, ensuring the proper operation of network devices, connectivity, and related services.",
-          "Configured and administered remote Linux-based servers, including server-side services and network-related configurations.",
+          "Managed and maintained the company's IT and network infrastructure.",
+          "Configured and administered Linux-based servers, including server-side services and network-related configurations.",
           "Performed routine maintenance, monitoring, and troubleshooting of physical servers and existing IT infrastructure.",
-          "Worked with network segmentation, routing, firewall configuration, and virtualization technologies.",
-          "Contributed to infrastructure improvements by identifying potential upgrades, evaluating technical solutions, and supporting their implementation.",
-          "Collaborated with senior IT personnel in troubleshooting, maintaining, and improving legacy infrastructure."
-        ]
-      },
-      {
-        "title": "Private Tutor",
-        "organization": "Italy",
-        "url": null,
-        "location": null,
-        "bullets": [
-          "Managed to tutor middle schoolers, high schoolers and even some university students in primarily scientific and technical subjects such as mathematics, physics, and computer science (mainly coding)."
+          "Collaborated with senior IT personnel in troubleshooting, maintaining, and improving infrastructure."
         ]
       }
     ],
-    "projects": [
+    "outreach": [
       {
-        "kind": "featured",
-        "title": "ASTREO Aerospace Research Team — Scientific Performance Member",
-        "period": "2026/09/17 – Current",
-        "url": "https://astreo.units.it/",
-        "location": null,
-        "description": "Contributing to the implementation of AI systems for aerospace applications, supporting research and development initiatives in autonomous systems and space debris prediction. Focus on AI-driven autonomous navigation for a planetary rover and drone, with applications in robotic exploration and autonomous decision-making.",
-        "note": null
+        "title": "Maker Faire Rome — Science Outreach",
+        "eventOrOrg": "ASTREO Aerospace Research Team",
+        "period": "2026/10",
+        "location": "Rome, Italy",
+        "description": "Represented the team, managed its exhibition stand, and presented aerospace research projects to visitors."
       },
       {
-        "kind": "featured",
-        "title": "BSc Thesis — \"Energy optimization of an apartment using AI\"",
-        "period": "2025",
-        "url": null,
-        "location": null,
-        "description": "Designed and executed a Bachelor's Thesis applying online Recursive Neural Networks (RNNs) to smart-home sustainability.",
-        "note": null
+        "title": "58th Barcolana Regatta — Science Outreach",
+        "eventOrOrg": "University of Trieste & ASTREO",
+        "period": "2026/10",
+        "location": "Trieste, Italy",
+        "description": "Represented ASTREO at the University of Trieste's stand, showcasing aerospace research activities and engaging with the public."
       },
       {
-        "kind": "outreach",
-        "title": "Maker Faire Rome — Science Outreach Volunteer",
-        "period": "2026/10/23 – 2026/10/25",
-        "url": null,
-        "location": null,
-        "description": "Represented the ASTREO student research team, managing the exhibition stand and presenting ASTREO's aerospace projects to the general public in a clear, accessible and engaging manner.",
-        "note": null
+        "title": "Trieste Next — \"La mente in gioco\" (BCI)",
+        "eventOrOrg": "Science Communication Volunteer",
+        "period": "2026/09",
+        "location": "Trieste, Italy",
+        "description": "Presented an interactive demonstration on Brain-Computer Interfaces (BCIs), guiding visitors through an EEG-based experiment involving real-time cursor control using brain activity."
       },
       {
-        "kind": "outreach",
-        "title": "58th Barcolana Regatta (UniTS) — Science Outreach Volunteer",
-        "period": "2026/10/08 – 2026/10/11",
-        "url": null,
-        "location": null,
-        "description": "Represented the ASTREO university research team at the University of Trieste's stand, presenting its aerospace research activities to the public.",
-        "note": null
-      },
-      {
-        "kind": "outreach",
-        "title": "Trieste Next — \"La mente in gioco\" (Brain-Computer Interfaces)",
-        "period": "2026/09/25 – 2026/09/27",
-        "url": null,
-        "location": null,
-        "description": "Presented neuroscience research on brain-computer interfaces (BCIs) through an interactive demonstration: participants wore a neural headset (EEG) and controlled an on-screen cursor using brain activity.",
-        "note": null
-      },
-      {
-        "kind": "community",
-        "title": "Fantasia 00 — Community & Cultural Event Volunteer",
-        "period": null,
-        "url": null,
+        "title": "Guest Lecturer in Artificial Intelligence",
+        "eventOrOrg": "IISS Ettore Majorana (org. Nicolò Capobianco)",
+        "period": "2026/04/01 – 2026/04/30",
         "location": "Bergamo, Italy",
-        "description": "Volunteered at a variety of community and cultural events: assisted with event planning, preparation, and on-site operations, supported fashion shows, bridal fashion events, medieval reenactments, and children's entertainment activities (including performing as a mascot character), and collaborated with organizers and other volunteers.",
-        "note": "The organization ceased operations following the COVID-19 pandemic."
+        "description": "Volunteered in educational outreach delivering introductory lectures on AI core concepts, real-world applications, and ethical considerations to high school students."
       }
     ],
     "education": [
@@ -185,11 +270,9 @@
         "degree": "MSc in Data Science and Artificial Intelligence",
         "institution": "University of Trieste",
         "period": "2025/04/26 – Current",
-        "grade": null,
-        "level": "EQF Level 7",
-        "thesis": null,
+        "location": "Trieste, Italy",
         "focus": [
-          "Advanced Deep Learning and Kernel Method, Computer Vision, Natural Language Processing (NLP), Data Mining, Probabilistic ML and Reinforcement Learning.",
+          "Specializing in: Advanced Deep Learning and Kernel Methods, Computer Vision, Natural Language Processing (NLP), Data Mining, Probabilistic ML, and Reinforcement Learning.",
           "Implementing practical MLOps pipelines and HPC/cloud-computing configurations for AI scalability.",
           "Additional coursework in Ethics and Law of Artificial Intelligence, Statistical Methods, Explainable and Neuro-Symbolic Artificial Intelligence, Simulation Intelligence and Learning for Autonomous Systems."
         ]
@@ -198,87 +281,146 @@
         "degree": "BSc in Artificial Intelligence and Data Analytics",
         "institution": "University of Trieste",
         "period": "2021/10/04 – 2025/04/26",
-        "grade": "91",
-        "level": "EQF Level 6",
-        "thesis": "Energy optimization of an apartment using AI",
+        "location": "Trieste, Italy",
+        "grade": "91/110",
+        "thesis": "Energy optimization of an apartment using AI — applying online Recurrent Neural Networks (RNNs) to smart-home sustainability.",
         "focus": [
           "Foundational expertise in mathematics, statistics, and computer science, focusing on Advanced Programming (Python, C), Data Structures, Optimization Algorithms, and Machine Learning.",
-          "Additional coursework in Numerical Analysis, Computability, Complexity, and Logic, Ethical, Social, and Legal Aspects of Artificial Intelligence, Information Theory and Quantum Mechanics.",
-          "Bachelor's Thesis applying online Recursive Neural Networks (RNNs) to smart-home sustainability."
+          "Additional coursework in Numerical Analysis, Computability, Complexity, and Logic, Ethical, Social, and Legal Aspects of Artificial Intelligence, Information Theory and Quantum Mechanics."
         ]
       }
     ],
     "skills": {
-      "programming": ["Python (Advanced)", "C++", "C", "R", "Matlab", "Java", "PHP", "Bash", "LaTeX", "Markdown"],
-      "ai": [
-        "Machine Learning",
-        "Deep Learning",
-        "Reinforcement Learning",
-        "Inverse Reinforcement Learning",
-        "Data Collection & Processing",
-        "Data Analysis & Visualisation",
-        "Natural Language Processing",
-        "Computer Vision",
-        "Algorithm Optimization",
-        "Data Structures & Algorithms",
-        "Advanced & Parallel Programming",
-        "HPC"
+      "groups": [
+        {
+          "name": "Programming & Scripting",
+          "items": [
+            "Python",
+            "C++",
+            "C",
+            "Bash",
+            "R",
+            "MATLAB"
+          ]
+        },
+        {
+          "name": "AI & Data Science",
+          "items": [
+            "Machine Learning",
+            "Deep Learning",
+            "Computer Vision",
+            "Reinforcement Learning",
+            "NLP",
+            "Data Structures & Algorithms",
+            "Algorithm Optimization"
+          ]
+        },
+        {
+          "name": "Frameworks & Libraries",
+          "items": [
+            "PyTorch",
+            "Scikit-learn",
+            "NumPy",
+            "Pandas",
+            "Matplotlib"
+          ]
+        },
+        {
+          "name": "Robotics & Systems",
+          "items": [
+            "ROS 2",
+            "Gazebo",
+            "RViz",
+            "Sensor Integration",
+            "Autonomous Systems",
+            "Autodesk Fusion (3D Modeling)"
+          ]
+        },
+        {
+          "name": "Infrastructure & Tools",
+          "items": [
+            "Linux",
+            "Git",
+            "Docker",
+            "HPC (SLURM)",
+            "Generative AI & Prompt Engineering",
+            "VS Code",
+            "Jupyter Notebook"
+          ]
+        }
       ],
-      "tools": ["Windows", "Linux", "Visual Studio Code", "Jupyter Notebook", "Google Colab", "Docker", "Git", "Database & SQL", "Autodesk Fusion"],
-      "software": ["Microsoft Teams", "Microsoft Office (Outlook, Excel, Word, PowerPoint)", "Discord", "Skype", "Zoom"],
       "languages": [
-        { "name": "Italian", "level": "Native", "detail": null, "segments": 6 },
-        { "name": "English", "level": "B2", "detail": "B2 in listening, reading, speaking and writing", "segments": 4 },
-        { "name": "French", "level": "A2", "detail": "A2 comprehension · A1 spoken & written", "segments": 2 }
+        {
+          "name": "Italian",
+          "level": "Native",
+          "detail": null,
+          "segments": 6
+        },
+        {
+          "name": "English",
+          "level": "B2",
+          "detail": "Listening, Reading, Speaking, Writing",
+          "segments": 4
+        },
+        {
+          "name": "French",
+          "level": "A2/A1",
+          "detail": "A2 Comprehension · A1 Spoken & Written",
+          "segments": 2
+        }
       ],
       "certifications": [
-        { "name": "Career Essentials in Generative AI", "issuer": "Microsoft & LinkedIn", "date": "2026/07/09" },
-        { "name": "EUCIP IT Administrator", "issuer": "AICA", "date": "2021/05/10" },
-        { "name": "IT Essentials: PC Hardware and Software", "issuer": "Cisco Networking Academy", "date": "2019/08/08" },
-        { "name": "Workplace Safety Medium Risk", "issuer": "IISS Ettore Majorana, Seriate", "date": "2019/05/31" },
-        { "name": "ICDL Base", "issuer": "AICA", "date": "2016/01/26" }
-      ],
-      "digitalCompetence": {
-        "title": "Digital Competence Framework 2.1",
-        "result": "6/6 Advanced across all 5 areas (self-assessment)",
-        "areas": ["Information and data literacy", "Communication and collaboration", "Digital content creation", "Safety", "Problem solving"]
-      }
+        {
+          "name": "Career Essentials in Generative AI",
+          "issuer": "Microsoft & LinkedIn",
+          "date": "2026/07/09"
+        },
+        {
+          "name": "EUCIP IT Administrator",
+          "issuer": "AICA",
+          "date": "2021/05/10"
+        },
+        {
+          "name": "IT Essentials: PC Hardware and Software",
+          "issuer": "Cisco Networking Academy",
+          "date": "2019/08/08"
+        }
+      ]
     }
   },
   "it": {
     "ui": {
       "meta": {
-        "title": "Davide Martinelli (@DottorBooom) — Portfolio di Data Science & AI",
-        "description": "Studente magistrale in Data Science e Artificial Intelligence con solide basi in Machine Learning, Reinforcement Learning, Statistica e Ingegneria del Software. Focalizzato su soluzioni AI scalabili, sistemi autonomi e ottimizzazione algoritmica."
+        "title": "Davide Martinelli (@DottorBooom) — AI, Reinforcement Learning e Robotica Autonoma",
+        "description": "Studente magistrale in Data Science e Artificial Intelligence con solide basi in Machine Learning, Reinforcement Learning, Statistica e Ingegneria del Software. Attualmente impegnato nello sviluppo di sistemi di guida autonoma basati su AI per la robotica aerospaziale, appassionato di soluzioni AI scalabili."
       },
       "nav": {
-        "about": "Chi sono",
-        "experience": "Esperienza",
-        "projects": "Progetti & Divulgazione",
+        "projects": "Progetti",
+        "experience": "Esperienze",
         "education": "Formazione",
         "skills": "Competenze",
         "contact": "Contatti"
       },
       "headings": {
-        "experience": "Esperienza",
-        "projects": "Ricerca, Progetti & Divulgazione",
+        "projects": "Progetti & Ricerca in Evidenza",
+        "experience": "Esperienze & Divulgazione Scientifica",
         "education": "Formazione",
-        "skills": "Competenze, Lingue & Certificazioni",
+        "skills": "Competenze Tecniche, Lingue & Certificazioni",
         "contact": "Contatti"
       },
-      "skillBlocks": {
-        "technical": "Competenze tecniche",
+      "subheadings": {
+        "work": "Esperienze Lavorative",
+        "outreach": "Divulgazione Scientifica & Volontariato Didattico",
+        "technical": "Competenze Tecniche",
         "languages": "Lingue",
-        "digital": "Competenze digitali",
         "certifications": "Certificazioni"
       },
-      "skillGroups": {
-        "programming": "Programmazione & Markup",
-        "ai": "AI & Data Science",
-        "tools": "Strumenti, DevOps & Dati",
-        "software": "Software di base"
-      },
       "labels": {
+        "problem": "Problema",
+        "architecture": "Architettura",
+        "outcome": "Risultati",
+        "techStack": "Stack tecnologico",
+        "projectSite": "Sito del progetto",
         "grade": "Voto finale",
         "thesis": "Tesi",
         "location": "Sede",
@@ -287,6 +429,50 @@
         "newTab": "(si apre in una nuova scheda)",
         "switchLang": "EN – Passa all'inglese",
         "mainNav": "Navigazione principale"
+      },
+      "diagrams": {
+        "astreo": {
+          "alt": "Architettura: più sensori alimentano uno stack ROS 2 per la navigazione di un rover e di un drone, validato in Gazebo e RViz dentro container Docker.",
+          "nodes": [
+            "Sensori",
+            "Stack ROS 2",
+            "Navigazione",
+            "Rover · Drone",
+            "Gazebo · RViz",
+            "Docker"
+          ]
+        },
+        "thesis": {
+          "alt": "Anello di controllo: carico termico e occupazione alimentano una rete neurale ricorrente online che adatta la politica di controllo dell'appartamento, con retroazione.",
+          "nodes": [
+            "Carico termico",
+            "Occupazione",
+            "RNN online",
+            "Controllo",
+            "Appartamento",
+            "retroazione"
+          ]
+        },
+        "ictp": {
+          "alt": "Inverse reinforcement learning: dal comportamento osservato si inferisce una funzione di reward insieme a un controllore a stati finiti con stati di memoria.",
+          "nodes": [
+            "Comportamento",
+            "IRL",
+            "Reward",
+            "Finite-State Controller"
+          ]
+        },
+        "hackathon": {
+          "alt": "Pipeline iterativa con limiti di 12 e 24 ore: esplorazione dei dati, feature engineering, addestramento del modello e cross-validazione.",
+          "nodes": [
+            "Analisi",
+            "Feature",
+            "Training",
+            "Validazione",
+            "itera",
+            "12h · 24h"
+          ]
+        }
       },
       "bot": {
         "label": "Robot pixel-art di @DottorBooom: esegui policy_test.sh e apri la nota di laboratorio",
@@ -300,130 +486,172 @@
     "profile": {
       "handle": "@DottorBooom",
       "name": "Davide Martinelli",
-      "role": "Studente Magistrale in Data Science & AI · ML & Reinforcement Learning",
+      "role": "Studente Magistrale in Data Science & AI · Sistemi Autonomi & RL",
       "status": "Magistrale in Data Science & AI @ UniTS",
       "location": "Trieste / Bergamo, Italia",
-      "bio": "Studente magistrale in Data Science e Artificial Intelligence con solide basi in Machine Learning, Reinforcement Learning, Statistica e Ingegneria del Software. Focalizzato su soluzioni AI scalabili, sistemi autonomi e ottimizzazione algoritmica.",
+      "bio": "Studente magistrale in Data Science e Artificial Intelligence con solide basi in Machine Learning, Reinforcement Learning, Statistica e Ingegneria del Software. Attualmente impegnato nello sviluppo di sistemi di guida autonoma basati su AI per la robotica aerospaziale, appassionato di soluzioni AI scalabili.",
       "links": [
-        { "label": "Email", "url": "mailto:davidemartinelli02@gmail.com" },
-        { "label": "GitHub", "url": "https://github.com/DottorBooom" },
-        { "label": "LinkedIn", "url": "https://www.linkedin.com/in/davide-martinelli-b4460325b" }
+        {
+          "label": "Email",
+          "url": "mailto:davidemartinelli02@gmail.com"
+        },
+        {
+          "label": "GitHub",
+          "url": "https://github.com/DottorBooom"
+        },
+        {
+          "label": "LinkedIn",
+          "url": "https://www.linkedin.com/in/davide-martinelli-b4460325b"
+        }
       ]
     },
+    "projects": [
+      {
+        "id": "astreo",
+        "title": "ASTREO — Navigazione Autonoma & Previsione dei Detriti Spaziali",
+        "organization": "Team di Ricerca Aerospaziale ASTREO (UniTS)",
+        "period": "2026/09/17 – In corso",
+        "category": "Robotica Autonoma",
+        "problem": "Navigazione autonoma e decision-making per rover planetari e droni in ambienti non strutturati, insieme alla previsione delle traiettorie dei detriti spaziali basata su AI.",
+        "architecture": "Stack robotico ROS 2 con integrazione multi-sensore, simulato e validato in Gazebo e RViz dentro container Docker riproducibili, usando Python e C++.",
+        "outcome": "Membro attivo del team Scientific Performance: sviluppo pipeline di esplorazione autonoma e moduli di AI aerospaziale.",
+        "techStack": [
+          "ROS 2",
+          "Gazebo",
+          "RViz",
+          "Integrazione Sensori",
+          "Python",
+          "C++",
+          "Docker",
+          "Sistemi Autonomi"
+        ],
+        "diagramType": "astreo",
+        "externalUrl": "https://astreo.units.it/",
+        "media": []
+      },
+      {
+        "id": "thesis",
+        "title": "Ottimizzazione Energetica di Smart-Home con l'AI (Tesi Triennale)",
+        "organization": "Università di Trieste — Tesi Triennale",
+        "period": "2025/04",
+        "category": "Apprendimento Online",
+        "problem": "Minimizzare il consumo energetico di un appartamento adattandosi dinamicamente a carichi termici e abitudini di occupazione variabili, senza controllori statici a regole.",
+        "architecture": "Recurrent Neural Networks (RNN) online sviluppate in Python e PyTorch per modellare le dipendenze temporali e adattare in tempo reale le politiche di controllo.",
+        "outcome": "Tesi triennale discussa con successo (\"Energy optimization of an apartment using AI\"), validando l'apprendimento ricorrente online per la sostenibilità delle smart-home.",
+        "techStack": [
+          "Python",
+          "PyTorch",
+          "Recurrent Neural Networks (RNNs)",
+          "Serie Temporali",
+          "Ottimizzazione"
+        ],
+        "diagramType": "thesis",
+        "media": []
+      },
+      {
+        "id": "ictp",
+        "title": "Inverse Reinforcement Learning & Finite-State Controller (ICTP)",
+        "organization": "ICTP — Sezione Quantitative Life Sciences (Prof. A. Celani)",
+        "period": "2026/06/15 – 2026/10/15",
+        "category": "Ricerca in Reinforcement Learning",
+        "problem": "Inferire funzioni di reward latenti e politiche compatte in processi decisionali sequenziali parzialmente osservabili, usando controllori a memoria limitata.",
+        "architecture": "Studio teorico e algoritmico dell'Inverse Reinforcement Learning (IRL) combinato con Finite-State Controller (FSC), analizzando le formulazioni esistenti e i colli di bottiglia dell'ottimizzazione.",
+        "outcome": "Tirocinio di ricerca di 300 ore completato, mappando limiti strutturali, compromessi di espressività e problemi di scalabilità dei metodi IRL basati su FSC.",
+        "techStack": [
+          "Inverse Reinforcement Learning",
+          "Finite-State Controllers",
+          "ML Probabilistico",
+          "Python",
+          "Modellazione Statistica"
+        ],
+        "diagramType": "ictp",
+        "media": []
+      },
+      {
+        "id": "hackathon",
+        "title": "Hackathon di AI Competitivi (5° e 10° posto)",
+        "organization": "Sfide di AI allo stato dell'arte da 12h e 24h",
+        "period": "2025 – 2026",
+        "category": "AI Competitiva",
+        "problem": "Costruire, validare e iterare pipeline end-to-end di Machine Learning e AI su problemi mai visti, con vincoli stringenti di 12 e 24 ore.",
+        "architecture": "Flussi rapidi di esplorazione dei dati, feature engineering, addestramento e cross-validazione in Python (PyTorch, Scikit-learn, NumPy, Pandas).",
+        "outcome": "5° e 10° posto con il team negli ultimi due hackathon di AI competitivi.",
+        "techStack": [
+          "Python",
+          "PyTorch",
+          "Scikit-learn",
+          "NumPy",
+          "Pandas",
+          "Prototipazione Rapida"
+        ],
+        "diagramType": "hackathon",
+        "media": []
+      }
+    ],
     "experience": [
       {
-        "title": "Tutor Didattico – Algorithmic Design",
-        "organization": "Università di Trieste",
-        "url": null,
-        "period": "2026/09/29 – In corso",
+        "role": "Tutor Didattico – Algorithmic Design",
+        "company": "Università di Trieste",
+        "period": "2026/09/29 – 2026/12/22",
         "location": "Trieste, Italia",
         "bullets": [
           "Fornisco supporto di tutorato per il corso di Algorithmic Design (9 CFU) della Laurea Magistrale in Data Science e Artificial Intelligence.",
-          "Assisto gli studenti nella comprensione dei concetti algoritmici e nella risoluzione di esercizi e problemi correlati."
+          "Assisto gli studenti nella comprensione dei concetti del corso e nella risoluzione di esercizi e problemi correlati.",
+          "Assisto il docente nello svolgimento e nella supervisione dell'esame finale del corso."
         ]
       },
       {
-        "title": "Tirocinante di Ricerca – Inverse Reinforcement Learning",
-        "organization": "ICTP (Sezione Quantitative Life Sciences, Prof. A. Celani)",
-        "url": null,
+        "role": "Tirocinante di Ricerca – Inverse Reinforcement Learning",
+        "company": "ICTP (Sezione Quantitative Life Sciences, Prof. A. Celani)",
         "period": "2026/06/15 – 2026/10/15",
         "location": "Trieste, Italia",
         "bullets": [
           "Tirocinio di ricerca di 300 ore sull'Inverse Reinforcement Learning (IRL), per studiarne principi, implementazione e limiti, con un focus specifico sui Finite-State Controller (FSC).",
-          "Revisione della letteratura esistente e analisi di implementazioni di IRL, indagando come sfruttare gli FSC e individuando le principali sfide e limitazioni di questi approcci."
+          "Revisione della letteratura esistente e analisi di implementazioni di IRL, indagando come sfruttare gli FSC e individuando le principali sfide strutturali."
         ]
       },
       {
-        "title": "Docente Ospite in Intelligenza Artificiale",
-        "organization": "Lezione in scuola superiore (Nicolò Capobianco)",
-        "url": null,
-        "period": "2026/04/08",
+        "role": "Specialista Rete & Infrastruttura IT",
+        "company": "VM Impianti (Valeriano Martinelli)",
+        "companyUrl": "https://vcard.vmimpianti.eu/#home",
+        "period": "2019/09/02 – 2021/09/01",
         "location": "Bergamo, Italia",
         "bullets": [
-          "Lezioni introduttive di Intelligenza Artificiale rivolte a studenti delle scuole superiori.",
-          "Spiegazione dei concetti fondamentali dell'IA, delle applicazioni attuali e delle considerazioni etiche.",
-          "Presentazione di argomenti tecnici in modo accessibile e coinvolgente per un pubblico non tecnico."
-        ]
-      },
-      {
-        "title": "Specialista Rete & Infrastruttura IT",
-        "organization": "Valeriano Martinelli",
-        "url": "https://vcard.vmimpianti.eu/#home",
-        "period": "2017/09/01 – 2021/10/01",
-        "location": null,
-        "bullets": [
-          "Gestione e manutenzione dell'infrastruttura IT e di rete aziendale, garantendo il corretto funzionamento di dispositivi di rete, connettività e servizi correlati.",
-          "Configurazione e amministrazione di server remoti basati su Linux, inclusi servizi lato server e configurazioni di rete.",
+          "Gestione e manutenzione dell'infrastruttura IT e di rete aziendale.",
+          "Configurazione e amministrazione di server basati su Linux, inclusi servizi lato server e configurazioni di rete.",
           "Manutenzione ordinaria, monitoraggio e risoluzione di problemi di server fisici e infrastruttura IT esistente.",
-          "Lavoro su segmentazione di rete, routing, configurazione di firewall e tecnologie di virtualizzazione.",
-          "Contributo al miglioramento dell'infrastruttura individuando possibili aggiornamenti, valutando soluzioni tecniche e supportandone l'implementazione.",
-          "Collaborazione con personale IT senior nella risoluzione di problemi, manutenzione e miglioramento di infrastrutture legacy."
-        ]
-      },
-      {
-        "title": "Tutor Privato",
-        "organization": "Italia",
-        "url": null,
-        "location": null,
-        "bullets": [
-          "Ripetizioni a studenti di scuole medie, superiori e in alcuni casi universitari, principalmente in materie scientifiche e tecniche come matematica, fisica e informatica (soprattutto programmazione)."
+          "Collaborazione con personale IT senior nella risoluzione di problemi, manutenzione e miglioramento dell'infrastruttura."
         ]
       }
     ],
-    "projects": [
+    "outreach": [
       {
-        "kind": "featured",
-        "title": "Team di Ricerca Aerospaziale ASTREO — Membro Scientific Performance",
-        "period": "2026/09/17 – In corso",
-        "url": "https://astreo.units.it/",
-        "location": null,
-        "description": "Contributo all'implementazione di sistemi di AI per applicazioni aerospaziali, a supporto di attività di ricerca e sviluppo su sistemi autonomi e previsione dei detriti spaziali. Focus sulla navigazione autonoma guidata dall'AI per un rover planetario e un drone, con applicazioni in esplorazione robotica e decisioni autonome.",
-        "note": null
+        "title": "Maker Faire Roma — Divulgazione Scientifica",
+        "eventOrOrg": "Team di Ricerca Aerospaziale ASTREO",
+        "period": "2026/10",
+        "location": "Roma, Italia",
+        "description": "Ho rappresentato il team, gestito lo stand espositivo e presentato ai visitatori i progetti di ricerca aerospaziale."
       },
       {
-        "kind": "featured",
-        "title": "Tesi Triennale — \"Energy optimization of an apartment using AI\"",
-        "period": "2025",
-        "url": null,
-        "location": null,
-        "description": "Progettazione ed esecuzione di una tesi triennale che applica Recursive Neural Network (RNN) online alla sostenibilità delle smart-home.",
-        "note": null
+        "title": "58ª Regata Barcolana — Divulgazione Scientifica",
+        "eventOrOrg": "Università di Trieste & ASTREO",
+        "period": "2026/10",
+        "location": "Trieste, Italia",
+        "description": "Ho rappresentato ASTREO allo stand dell'Università di Trieste, mostrando le attività di ricerca aerospaziale e dialogando con il pubblico."
       },
       {
-        "kind": "outreach",
-        "title": "Maker Faire Roma — Volontario di Divulgazione Scientifica",
-        "period": "2026/10/23 – 2026/10/25",
-        "url": null,
-        "location": null,
-        "description": "Rappresentanza del team di ricerca studentesco ASTREO: gestione dello stand espositivo e presentazione al pubblico dei progetti aerospaziali di ASTREO in modo chiaro, accessibile e coinvolgente.",
-        "note": null
+        "title": "Trieste Next — \"La mente in gioco\" (BCI)",
+        "eventOrOrg": "Volontario di Comunicazione Scientifica",
+        "period": "2026/09",
+        "location": "Trieste, Italia",
+        "description": "Dimostrazione interattiva sulle Brain-Computer Interface (BCI): ho guidato i visitatori in un esperimento basato su EEG con controllo in tempo reale di un cursore tramite l'attività cerebrale."
       },
       {
-        "kind": "outreach",
-        "title": "58ª Regata Barcolana (UniTS) — Volontario di Divulgazione Scientifica",
-        "period": "2026/10/08 – 2026/10/11",
-        "url": null,
-        "location": null,
-        "description": "Rappresentanza del team di ricerca universitario ASTREO presso lo stand dell'Università di Trieste, presentando al pubblico le sue attività di ricerca aerospaziale.",
-        "note": null
-      },
-      {
-        "kind": "outreach",
-        "title": "Trieste Next — \"La mente in gioco\" (Brain-Computer Interface)",
-        "period": "2026/09/25 – 2026/09/27",
-        "url": null,
-        "location": null,
-        "description": "Presentazione della ricerca neuroscientifica sulle brain-computer interface (BCI) con una dimostrazione interattiva: i partecipanti indossavano una cuffia neurale (EEG) e controllavano un cursore sullo schermo con l'attività cerebrale.",
-        "note": null
-      },
-      {
-        "kind": "community",
-        "title": "Fantasia 00 — Volontario per Eventi Comunitari e Culturali",
-        "period": null,
-        "url": null,
+        "title": "Docente Ospite di Intelligenza Artificiale",
+        "eventOrOrg": "IISS Ettore Majorana (org. Nicolò Capobianco)",
+        "period": "2026/04/01 – 2026/04/30",
         "location": "Bergamo, Italia",
-        "description": "Volontariato in vari eventi comunitari e culturali: assistenza nella pianificazione, nella preparazione e nelle operazioni in loco, supporto a sfilate di moda, eventi di moda sposa, rievocazioni medievali e attività di intrattenimento per bambini (anche come personaggio mascotte), in collaborazione con organizzatori e altri volontari.",
-        "note": "L'organizzazione ha cessato le attività in seguito alla pandemia di COVID-19."
+        "description": "Volontariato di divulgazione didattica: lezioni introduttive su concetti fondamentali dell'AI, applicazioni reali e considerazioni etiche rivolte a studenti delle scuole superiori."
       }
     ],
     "education": [
@@ -431,11 +659,9 @@
         "degree": "Laurea Magistrale in Data Science e Artificial Intelligence",
         "institution": "Università di Trieste",
         "period": "2025/04/26 – In corso",
-        "grade": null,
-        "level": "Livello EQF 7",
-        "thesis": null,
+        "location": "Trieste, Italia",
         "focus": [
-          "Deep Learning avanzato e Metodi Kernel, Computer Vision, Natural Language Processing (NLP), Data Mining, ML Probabilistico e Reinforcement Learning.",
+          "Specializzazione in: Deep Learning avanzato e Metodi Kernel, Computer Vision, Natural Language Processing (NLP), Data Mining, ML Probabilistico e Reinforcement Learning.",
           "Implementazione di pipeline MLOps pratiche e di configurazioni HPC/cloud computing per la scalabilità dell'AI.",
           "Corsi aggiuntivi in Etica e Diritto dell'Intelligenza Artificiale, Metodi Statistici, Intelligenza Artificiale Spiegabile e Neuro-Simbolica, Simulation Intelligence e Learning per Sistemi Autonomi."
         ]
@@ -444,51 +670,111 @@
         "degree": "Laurea Triennale in Intelligenza Artificiale e Analisi dei Dati",
         "institution": "Università di Trieste",
         "period": "2021/10/04 – 2025/04/26",
-        "grade": "91",
-        "level": "Livello EQF 6",
-        "thesis": "Energy optimization of an apartment using AI",
+        "location": "Trieste, Italia",
+        "grade": "91/110",
+        "thesis": "Energy optimization of an apartment using AI — applicazione di Recurrent Neural Networks (RNN) online alla sostenibilità delle smart-home.",
         "focus": [
           "Basi solide in matematica, statistica e informatica, con focus su Programmazione Avanzata (Python, C), Strutture Dati, Algoritmi di Ottimizzazione e Machine Learning.",
-          "Corsi aggiuntivi in Analisi Numerica, Computabilità, Complessità e Logica, Aspetti Etici, Sociali e Legali dell'Intelligenza Artificiale, Teoria dell'Informazione e Meccanica Quantistica.",
-          "Tesi triennale sull'applicazione di Recursive Neural Network (RNN) online alla sostenibilità delle smart-home."
+          "Corsi aggiuntivi in Analisi Numerica, Computabilità, Complessità e Logica, Aspetti Etici, Sociali e Legali dell'Intelligenza Artificiale, Teoria dell'Informazione e Meccanica Quantistica."
         ]
       }
     ],
     "skills": {
-      "programming": ["Python (Avanzato)", "C++", "C", "R", "Matlab", "Java", "PHP", "Bash", "LaTeX", "Markdown"],
-      "ai": [
-        "Machine Learning",
-        "Deep Learning",
-        "Reinforcement Learning",
-        "Inverse Reinforcement Learning",
-        "Raccolta ed Elaborazione dei Dati",
-        "Analisi e Visualizzazione dei Dati",
-        "Natural Language Processing",
-        "Computer Vision",
-        "Ottimizzazione di Algoritmi",
-        "Strutture Dati e Algoritmi",
-        "Programmazione Avanzata e Parallela",
-        "HPC"
+      "groups": [
+        {
+          "name": "Programmazione & Scripting",
+          "items": [
+            "Python",
+            "C++",
+            "C",
+            "Bash",
+            "R",
+            "MATLAB"
+          ]
+        },
+        {
+          "name": "AI & Data Science",
+          "items": [
+            "Machine Learning",
+            "Deep Learning",
+            "Computer Vision",
+            "Reinforcement Learning",
+            "NLP",
+            "Strutture Dati e Algoritmi",
+            "Ottimizzazione di Algoritmi"
+          ]
+        },
+        {
+          "name": "Framework & Librerie",
+          "items": [
+            "PyTorch",
+            "Scikit-learn",
+            "NumPy",
+            "Pandas",
+            "Matplotlib"
+          ]
+        },
+        {
+          "name": "Robotica & Sistemi",
+          "items": [
+            "ROS 2",
+            "Gazebo",
+            "RViz",
+            "Integrazione Sensori",
+            "Sistemi Autonomi",
+            "Autodesk Fusion (Modellazione 3D)"
+          ]
+        },
+        {
+          "name": "Infrastruttura & Strumenti",
+          "items": [
+            "Linux",
+            "Git",
+            "Docker",
+            "HPC (SLURM)",
+            "Generative AI & Prompt Engineering",
+            "VS Code",
+            "Jupyter Notebook"
+          ]
+        }
       ],
-      "tools": ["Windows", "Linux", "Visual Studio Code", "Jupyter Notebook", "Google Colab", "Docker", "Git", "Database & SQL", "Autodesk Fusion"],
-      "software": ["Microsoft Teams", "Microsoft Office (Outlook, Excel, Word, PowerPoint)", "Discord", "Skype", "Zoom"],
       "languages": [
-        { "name": "Italiano", "level": "Madrelingua", "detail": null, "segments": 6 },
-        { "name": "Inglese", "level": "B2", "detail": "B2 in ascolto, lettura, parlato e scrittura", "segments": 4 },
-        { "name": "Francese", "level": "A2", "detail": "A2 comprensione · A1 parlato e scritto", "segments": 2 }
+        {
+          "name": "Italiano",
+          "level": "Madrelingua",
+          "detail": null,
+          "segments": 6
+        },
+        {
+          "name": "Inglese",
+          "level": "B2",
+          "detail": "Ascolto, Lettura, Parlato, Scrittura",
+          "segments": 4
+        },
+        {
+          "name": "Francese",
+          "level": "A2/A1",
+          "detail": "A2 Comprensione · A1 Parlato e Scritto",
+          "segments": 2
+        }
       ],
       "certifications": [
-        { "name": "Career Essentials in Generative AI", "issuer": "Microsoft & LinkedIn", "date": "2026/07/09" },
-        { "name": "EUCIP IT Administrator", "issuer": "AICA", "date": "2021/05/10" },
-        { "name": "IT Essentials: PC Hardware and Software", "issuer": "Cisco Networking Academy", "date": "2019/08/08" },
-        { "name": "Sicurezza sul Lavoro – Rischio Medio", "issuer": "IISS Ettore Majorana, Seriate", "date": "2019/05/31" },
-        { "name": "ICDL Base", "issuer": "AICA", "date": "2016/01/26" }
-      ],
-      "digitalCompetence": {
-        "title": "Digital Competence Framework 2.1",
-        "result": "6/6 Avanzato in tutte e 5 le aree (autovalutazione)",
-        "areas": ["Alfabetizzazione su informazioni e dati", "Comunicazione e collaborazione", "Creazione di contenuti digitali", "Sicurezza", "Risoluzione di problemi"]
-      }
+        {
+          "name": "Career Essentials in Generative AI",
+          "issuer": "Microsoft & LinkedIn",
+          "date": "2026/07/09"
+        },
+        {
+          "name": "EUCIP IT Administrator",
+          "issuer": "AICA",
+          "date": "2021/05/10"
+        },
+        {
+          "name": "IT Essentials: PC Hardware and Software",
+          "issuer": "Cisco Networking Academy",
+          "date": "2019/08/08"
+        }
+      ]
     }
   }
 }

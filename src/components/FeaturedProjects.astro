@@ -1,0 +1,84 @@
+---
+import Band from './Band.astro';
+import LangBlock from './LangBlock.astro';
+import ExternalLink from './ExternalLink.astro';
+import CaseStudyDiagram from './CaseStudyDiagram.astro';
+import { LANGS, type CvData } from '../types/cv';
+
+interface Props {
+  cv: CvData;
+}
+
+const { cv } = Astro.props;
+
+const asset = (src: string): string => `${import.meta.env.BASE_URL}${src.replace(/^\//, '')}`;
+const blocks = ['problem', 'architecture', 'outcome'] as const;
+---
+
+<Band id="projects" marker="01" heading="projects" cv={cv} tone="alt">
+  {
+    LANGS.map((lang) => {
+      const t = cv[lang];
+      return (
+        <LangBlock lang={lang}>
+          <div class="grid gap-6 lg:grid-cols-2">
+            {t.projects.map((project) => (
+              <article class="flex min-w-0 flex-col rounded-lg border border-accent/30 bg-surface p-5 md:p-6">
+                <div class="mb-2 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 font-mono text-xs">
+                  <span class="tracking-wider text-muted uppercase">{project.category}</span>
+                  <span class="text-accent">{project.period}</span>
+                </div>
+                <h3 class="text-xl leading-snug font-bold">{project.title}</h3>
+                <p class="mt-1 mb-4 text-sm text-muted">{project.organization}</p>
+
+                <CaseStudyDiagram type={project.diagramType} strings={t.ui.diagrams[project.diagramType]} />
+
+                <dl class="mt-4 space-y-3 text-sm">
+                  {blocks.map((block) => (
+                    <div class="border-l-2 border-line pl-3">
+                      <dt class="font-mono text-xs font-bold tracking-wider text-accent uppercase">{t.ui.labels[block]}</dt>
+                      <dd class="mt-0.5">{project[block]}</dd>
+                    </div>
+                  ))}
+                </dl>
+
+                {project.media?.map((item) => (
+                  <figure class="mt-4">
+                    {item.type === 'image' && (
+                      <img src={asset(item.src)} alt={item.caption} loading="lazy" class="w-full rounded border border-line" />
+                    )}
+                    {item.type === 'video' && (
+                      <video src={asset(item.src)} controls preload="metadata" class="w-full rounded border border-line" />
+                    )}
+                    <figcaption class="mt-1 text-xs text-muted">
+                      {item.type === 'pdf' ? <a href={asset(item.src)}>{item.caption}</a> : item.caption}
+                    </figcaption>
+                  </figure>
+                ))}
+
+                <div class="mt-auto pt-4">
+                  <ul class="flex flex-wrap gap-1.5" aria-label={t.ui.labels.techStack}>
+                    {project.techStack.map((tech) => (
+                      <li class="rounded-full border border-line bg-bg px-2.5 py-0.5 font-mono text-xs">{tech}</li>
+                    ))}
+                  </ul>
+                  {project.externalUrl && (
+                    <p class="mt-4">
+                      <ExternalLink
+                        href={project.externalUrl}
+                        newTabLabel={t.ui.labels.newTab}
+                        class="inline-block rounded-lg border border-accent px-4 py-2 font-mono text-sm font-bold hover:bg-accent hover:text-bg hover:no-underline"
+                      >
+                        {t.ui.labels.projectSite} ↗
+                      </ExternalLink>
+                    </p>
+                  )}
+                </div>
+              </article>
+            ))}
+          </div>
+        </LangBlock>
+      );
+    })
+  }
+</Band>

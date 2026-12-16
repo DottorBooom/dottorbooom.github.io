@@ -2,8 +2,8 @@
 import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
 import Hero from '../components/Hero.astro';
-import TimelineSection from '../components/TimelineSection.astro';
-import BentoProjects from '../components/BentoProjects.astro';
+import FeaturedProjects from '../components/FeaturedProjects.astro';
+import ExperienceSection from '../components/ExperienceSection.astro';
 import EducationSection from '../components/EducationSection.astro';
 import SkillsMatrix from '../components/SkillsMatrix.astro';
 import ContactSection from '../components/ContactSection.astro';
@@ -11,7 +11,7 @@ import cvJson from '../data/cv.json';
 import type { CvData, CvJsonShape } from '../types/cv';
 
 // `satisfies` makes `astro check` validate cv.json against the types; the cast only
-// narrows the `kind` strings, which JSON imports cannot express as literal unions.
+// narrows the literal-union strings, which JSON imports cannot express as literal unions.
 const cv = cvJson satisfies CvJsonShape as CvData;
 
 const year = new Date().getFullYear();
@@ -22,8 +22,8 @@ const year = new Date().getFullYear();
 
   <main>
     <Hero cv={cv} />
-    <TimelineSection cv={cv} />
-    <BentoProjects cv={cv} />
+    <FeaturedProjects cv={cv} />
+    <ExperienceSection cv={cv} />
     <EducationSection cv={cv} />
     <SkillsMatrix cv={cv} />
     <ContactSection cv={cv} />

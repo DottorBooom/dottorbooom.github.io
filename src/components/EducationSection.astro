@@ -21,15 +21,14 @@ const { cv } = Astro.props;
               <article class="border-t-2 border-accent bg-surface p-6">
                 <p class="font-mono text-xs text-accent">{edu.period}</p>
                 <h3 class="mt-2 text-lg font-bold">{edu.degree}</h3>
-                <p class="text-muted">{edu.institution}</p>
-                <p class="mt-3 flex flex-wrap gap-x-4 gap-y-1 font-mono text-xs text-muted">
-                  <span>{edu.level}</span>
-                  {edu.grade && (
-                    <span>
-                      {t.ui.labels.grade}: <span class="text-fg">{edu.grade}</span>
-                    </span>
-                  )}
+                <p class="text-muted">
+                  {edu.institution} · {edu.location}
                 </p>
+                {edu.grade && (
+                  <p class="mt-3 font-mono text-xs text-muted">
+                    {t.ui.labels.grade}: <span class="text-fg">{edu.grade}</span>
+                  </p>
+                )}
                 {edu.thesis && (
                   <p class="mt-3 text-sm">
                     <span class="font-mono text-xs text-muted">{t.ui.labels.thesis}:</span> {edu.thesis}

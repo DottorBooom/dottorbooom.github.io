@@ -8,7 +8,8 @@ Personal portfolio of Davide Martinelli, built with Astro, TypeScript and Tailwi
 - `src/types/cv.ts`: TypeScript types for the CV data (`astro check` validates the JSON against them)
 - `src/pages/index.astro`: the single page; both languages are rendered statically
 - `src/layouts/Layout.astro`: HTML shell, SEO tags, and the EN/IT switch script (also updates title, meta description and aria-labels)
-- `src/components/`: header, hero, one component per section (timeline, bento grid, education, skills matrix, contact) and the pixel-art `DottorBooomBot` canvas
+- `src/components/`: header, hero, one component per section (featured case studies, experience and outreach, education, skills matrix, contact), the SVG `CaseStudyDiagram` and the pixel-art `DottorBooomBot` canvas
+- `public/media/`: optional real images, videos or PDFs referenced by a case study's `media` field
 - `src/styles/global.css`: Tailwind import, dark-theme colors and language-switch rules
 - `public/favicon.svg`: favicon
 - `.github/workflows/deploy.yml`: type-check, build and deploy on every push to `main`

@@ -1,7 +1,7 @@
 ---
 import Band from './Band.astro';
 import LangBlock from './LangBlock.astro';
-import { LANGS, type CvData, type TechSkillGroup } from '../types/cv';
+import { LANGS, type CvData } from '../types/cv';
 
 interface Props {
   cv: CvData;
@@ -9,7 +9,6 @@ interface Props {
 
 const { cv } = Astro.props;
 
-const groups: TechSkillGroup[] = ['programming', 'ai', 'tools', 'software'];
 const SEGMENTS = 6;
 
 const h3 = 'mb-4 font-mono text-sm font-bold tracking-widest text-accent uppercase';
@@ -23,13 +22,13 @@ const h3 = 'mb-4 font-mono text-sm font-bold tracking-widest text-accent upperca
       return (
         <LangBlock lang={lang}>
           {/* Block A: technical skills grouped by domain */}
-          <h3 class={h3}>{t.ui.skillBlocks.technical}</h3>
+          <h3 class={h3}>{t.ui.subheadings.technical}</h3>
           <div class="grid gap-x-8 gap-y-6 md:grid-cols-2">
-            {groups.map((group) => (
+            {s.groups.map((group) => (
               <div>
-                <h4 class="mb-2 font-mono text-sm font-semibold text-muted">{t.ui.skillGroups[group]}</h4>
+                <h4 class="mb-2 font-mono text-sm font-semibold text-muted">{group.name}</h4>
                 <ul class="flex flex-wrap gap-1.5">
-                  {s[group].map((item) => (
+                  {group.items.map((item) => (
                     <li class="rounded-full border border-line bg-surface px-2.5 py-0.5 font-mono text-[0.8rem]">{item}</li>
                   ))}
                 </ul>
@@ -38,9 +37,9 @@ const h3 = 'mb-4 font-mono text-sm font-bold tracking-widest text-accent upperca
           </div>
 
           <div class="mt-12 grid gap-10 lg:grid-cols-2">
-            {/* Block B: languages and digital competence */}
+            {/* Block B: languages */}
             <div>
-              <h3 class={h3}>{t.ui.skillBlocks.languages}</h3>
+              <h3 class={h3}>{t.ui.subheadings.languages}</h3>
               <ul class="space-y-4">
                 {s.languages.map((language) => (
                   <li>
@@ -57,18 +56,11 @@ const h3 = 'mb-4 font-mono text-sm font-bold tracking-widest text-accent upperca
                   </li>
                 ))}
               </ul>
-
-              <h3 class={`${h3} mt-8`}>{t.ui.skillBlocks.digital}</h3>
-              <div class="rounded-lg border border-line bg-surface p-4">
-                <p class="font-bold">{s.digitalCompetence.title}</p>
-                <p class="mt-1 font-mono text-sm text-accent">{s.digitalCompetence.result}</p>
-                <p class="mt-2 text-xs text-muted">{s.digitalCompetence.areas.join(' · ')}</p>
-              </div>
             </div>
 
             {/* Block C: certifications, newest first */}
             <div>
-              <h3 class={h3}>{t.ui.skillBlocks.certifications}</h3>
+              <h3 class={h3}>{t.ui.subheadings.certifications}</h3>
               <ol class="divide-y divide-line border-y border-line">
                 {s.certifications.map((cert) => (
                   <li class="py-3">
